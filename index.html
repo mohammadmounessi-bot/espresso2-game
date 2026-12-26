@@ -1106,22 +1106,29 @@
         </div>
       </div>
 
-      <!-- ارسال نتیجه به استاد -->
+      <!-- ثبت زنده نتیجه در سامانه استاد -->
       <div class="card">
         <div class="flex-between" style="margin-bottom: 10px;">
-          <strong style="font-size: 16px;">📤 ارسال نتیجه برای استاد</strong>
-          <span id="webhook-status" class="status-pill info">در حال ذخیره...</span>
+          <strong style="font-size: 16px;">📡 ثبت خودکار نتیجه در سامانه استاد</strong>
+          <span id="webhook-status" class="status-pill info">در حال ثبت...</span>
         </div>
-        <p class="muted" style="margin: 0 0 10px;">
-          نتیجه شما در این مرورگر ذخیره شد. اگر از دستگاه خودتان بازی کرده‌اید، دکمه زیر را بزنید و
-          <strong>کد نتیجه</strong> را در تلگرام، واتساپ، ایتا یا بله برای استاد بفرستید تا در پنل استاد ثبت شود.
+        <p id="res-submit-msg" class="muted" style="margin: 0 0 12px;">
+          نتیجه بازی شما به‌صورت خودکار برای استاد ارسال می‌شود و نیازی به ارسال دستی کد نیست.
         </p>
-        <textarea id="res-code-box" class="code-box" rows="3" readonly></textarea>
-        <div class="btn-group" style="margin-top: 12px;">
-          <button id="btn-copy-code" class="btn btn-primary" type="button">📋 کپی کد نتیجه</button>
-          <button id="btn-copy-summary" class="btn btn-secondary" type="button">📝 کپی خلاصه متنی</button>
+        <div class="btn-group" style="margin-bottom: 10px;">
+          <button id="btn-retry-sync" class="btn btn-primary btn-sm hidden" type="button">🔄 تلاش مجدد برای ارسال</button>
           <button id="btn-play-again" class="btn btn-secondary" type="button">🔄 بازی دوباره</button>
         </div>
+        <details id="backup-code-details" style="margin-top: 8px; border-top: 1px dashed var(--border); padding-top: 10px;">
+          <summary style="cursor: pointer; font-size: 12.5px; color: var(--text-muted); font-weight: 700;">
+            کد پشتیبان (فقط اگر اینترنت شما قطع بود)
+          </summary>
+          <textarea id="res-code-box" class="code-box" rows="3" readonly style="margin-top: 8px;"></textarea>
+          <div class="btn-group" style="margin-top: 8px;">
+            <button id="btn-copy-code" class="btn btn-secondary btn-sm" type="button">📋 کپی کد پشتیبان</button>
+            <button id="btn-copy-summary" class="btn btn-secondary btn-sm" type="button">📝 کپی خلاصه متنی</button>
+          </div>
+        </details>
       </div>
 
       <!-- مرور اشتباهات -->
@@ -1152,11 +1159,16 @@
       <div class="card">
         <div class="flex-between">
           <div>
-            <div class="pill" style="margin-bottom: 6px;">👩‍🏫 داشبورد استاد</div>
-            <h2 style="margin: 0; font-size: 21px;">گزارش عملکرد زبان‌آموزان (درس ۲ اسپرسو ۲)</h2>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <div class="pill" style="margin:0;">👩‍🏫 داشبورد استاد</div>
+              <span id="t-live-status" class="status-pill warn" style="font-size:11.5px; padding:3px 10px;">حالت محلی</span>
+            </div>
+            <h2 style="margin: 0; font-size: 21px;">گزارش زنده زبان‌آموزان (درس ۲ اسپرسو ۲)</h2>
           </div>
           <div class="btn-group">
-            <button id="btn-export-csv" class="btn btn-success btn-sm" type="button">📥 دانلود اکسل (CSV)</button>
+            <button id="btn-refresh-live" class="btn btn-primary btn-sm" type="button">🔄 دریافت نتایج زنده</button>
+            <button id="btn-toggle-auto" class="btn btn-secondary btn-sm" type="button">⏱ پایش خودکار: خاموش</button>
+            <button id="btn-export-csv" class="btn btn-success btn-sm" type="button">📥 اکسل (CSV)</button>
             <button id="btn-logout" class="btn btn-secondary btn-sm" type="button">خروج</button>
           </div>
         </div>
@@ -1236,19 +1248,32 @@
         <!-- تب ۳: تنظیمات و Webhook اختیاری -->
         <div id="tab-settings" class="hidden">
           <div class="card-soft" style="margin-bottom: 14px;">
-            <strong style="display: block; margin-bottom: 6px;">اتصال به دیتابیس/وب‌هوک آنلاین (اختیاری)</strong>
+            <strong style="display: block; margin-bottom: 6px;">📡 اتصال دیتابیس زنده (بدون نیاز به ارسال کد نتیجه)</strong>
             <p class="muted" style="margin: 0 0 10px;">
-              اگر می‌خواهید پس از پایان بازی، نتیجه به صورت خودکار به یک سرور، بات تلگرام، یا اسکریپت شخصی ارسال شود، آدرس HTTPS آن را اینجا ذخیره کنید (در سرور گیت‌هاب می‌توانید این آدرس را مستقیماً در بخش <code>CONFIG.webhookUrl</code> بالای فایل کد بگذارید).
+              برای اینکه نتیجه هر شاگرد به محض پایان بازی به‌صورت <strong>زنده</strong> داخل جدول بالا ثبت شود، آدرس وب‌اپ (HTTPS) را اینجا یا در <code>CONFIG.webhookUrl</code> بالای فایل <code>index.html</code> روی گیت‌هاب قرار دهید.
             </p>
             <div class="field">
-              <label for="setting-webhook">آدرس Webhook (اختیاری)</label>
-              <input id="setting-webhook" class="input ltr" type="url" placeholder="https://example.com/api/results" />
+              <label for="setting-webhook">آدرس API زنده (GET + POST)</label>
+              <input id="setting-webhook" class="input ltr" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
             </div>
             <div class="field">
-              <label for="setting-pin">تغییر رمز عبور این دستگاه</label>
+              <label for="setting-pin">تغییر رمز عبور استاد</label>
               <input id="setting-pin" class="input ltr" type="text" placeholder="مثلاً: espresso2" />
             </div>
-            <button id="btn-save-settings" class="btn btn-primary" type="button">ذخیره تنظیمات</button>
+            <div class="btn-group">
+              <button id="btn-save-settings" class="btn btn-primary" type="button">ذخیره و تست اتصال</button>
+              <button id="btn-copy-gas" class="btn btn-secondary" type="button">📋 کپی کد سرور رایگان (Apps Script)</button>
+            </div>
+          </div>
+
+          <div class="card-soft" style="margin-bottom: 14px;">
+            <strong style="display: block; margin-bottom: 6px;">راه‌اندازی سریع دیتابیس زنده رایگان (۲ دقیقه)</strong>
+            <ol style="margin: 6px 0 0; padding-right: 18px; font-size: 13px; color: var(--text-muted); line-height: 1.85;">
+              <li>یک فایل Google Sheet جدید بسازید و از منوی <strong>Extensions → Apps Script</strong> کد آماده (دکمه بالا) را جایگذاری و Save کنید.</li>
+              <li>روی <strong>Deploy → New deployment → Web app</strong> بزنید؛ <strong>Execute as: Me</strong> و <strong>Who has access: Anyone</strong> را انتخاب کنید.</li>
+              <li>آدرس <code>.../exec</code> را داخل <code>CONFIG.webhookUrl</code> در فایل <code>index.html</code> گیت‌هاب بگذارید و Commit کنید.</li>
+              <li>از آن لحظه به بعد، تمام شاگردان بدون ارسال هیچ کدی مستقیماً روی همین پنل ثبت می‌شوند.</li>
+            </ol>
           </div>
 
           <div class="card-soft">
@@ -1288,7 +1313,7 @@
        ===================================================================== */
     const CONFIG = {
       teacherPin: "espresso2",     // رمز پیش‌فرض پنل استاد
-      webhookUrl: "",              // آدرس اختیاری برای ارسال خودکار نتیجه (مثلاً سرور شخصی یا Apps Script)
+      webhookUrl: "https://script.google.com/macros/s/AKfycbwIgQtYJwJr-1ZtnDlnWyxmHwbfqojCLYMO7UTYBltcwlVm4-nGbw7IvwA-o5WSsR7I/exec",              // آدرس اختیاری برای ارسال خودکار نتیجه (مثلاً سرور شخصی یا Apps Script)
       storageKey: "espresso2_l2_results_v1",
       settingsKey: "espresso2_l2_settings_v1",
       lessonTitle: "Nuovo Espresso 2 - Lezione 2"
@@ -1591,10 +1616,14 @@
       } catch (e) {}
     }
 
+    const savedSettings = loadJSON(CONFIG.settingsKey, {});
     let settings = Object.assign(
       { webhookUrl: CONFIG.webhookUrl, teacherPin: CONFIG.teacherPin },
-      loadJSON(CONFIG.settingsKey, {})
+      savedSettings
     );
+    if (!settings.webhookUrl && CONFIG.webhookUrl) {
+      settings.webhookUrl = CONFIG.webhookUrl;
+    }
 
     let allResults = loadJSON(CONFIG.storageKey, []);
     if (!Array.isArray(allResults)) allResults = [];
@@ -2064,31 +2093,112 @@
       switchView("result");
     }
 
+    const APPS_SCRIPT_CODE = `function doGet() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  var rows = sheet.getDataRange().getValues();
+  var out = [];
+  for (var i = 1; i < rows.length; i++) {
+    try {
+      if (rows[i][0]) out.push(JSON.parse(rows[i][0]));
+    } catch (e) {}
+  }
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true, results: out.reverse() }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["JSON_RECORD", "NAME", "GROUP", "SCORE", "TOTAL", "PERCENT", "DATE"]);
+  }
+  var body = JSON.parse(e.postData.contents);
+  if (body.action === "delete" && body.id) {
+    var data = sheet.getDataRange().getValues();
+    for (var i = data.length - 1; i >= 1; i--) {
+      try {
+        var r = JSON.parse(data[i][0]);
+        if (r.id === body.id) sheet.deleteRow(i + 1);
+      } catch (err) {}
+    }
+    return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  var rec = body.record || body;
+  sheet.appendRow([JSON.stringify(rec), rec.name || "", rec.group || "", rec.correct || 0, rec.total || 0, rec.pct || 0, rec.date || ""]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
     async function sendToWebhookIfConfigured(record, code) {
       const pill = $("webhook-status");
+      const msg = $("res-submit-msg");
+      const retryBtn = $("btn-retry-sync");
       const url = (settings.webhookUrl || "").trim();
+      retryBtn.classList.add("hidden");
+
       if (!url || !url.startsWith("https://")) {
         pill.className = "status-pill warn";
-        pill.textContent = "ذخیره محلی انجام شد (آماده کپی کد)";
+        pill.textContent = "ذخیره محلی (سرور زنده متصل نیست)";
+        msg.textContent = "آدرس سرور زنده هنوز در تنظیمات استاد وارد نشده است. نتیجه روی همین مرورگر ذخیره شد؛ در صورت نیاز می‌توانید کد پشتیبان را از بخش پایین کپی کنید.";
+        $("backup-code-details").open = true;
         return;
       }
+
       pill.className = "status-pill info";
-      pill.textContent = "در حال ارسال به استاد...";
+      pill.textContent = "در حال ثبت زنده...";
+      msg.textContent = "در حال ارسال مستقیم نتیجه به پنل استاد...";
       try {
         const res = await fetch(url, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...record, code })
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "add", record: { ...record, code } })
         });
-        if (res.ok) {
-          pill.className = "status-pill ok";
-          pill.textContent = "✓ برای استاد ارسال شد";
-        } else {
-          throw new Error("HTTP " + res.status);
-        }
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        pill.className = "status-pill ok";
+        pill.textContent = "🟢 ثبت زنده انجام شد";
+        msg.textContent = "نتیجه شما با موفقیت و به‌صورت زنده در سامانه استاد ثبت شد! نیازی به ارسال هیچ کدی نیست.";
+        $("backup-code-details").open = false;
       } catch (e) {
         pill.className = "status-pill warn";
-        pill.textContent = "ارسال آنلاین ناموفق بود؛ کد را کپی کنید";
+        pill.textContent = "⚠️ ارسال آنلاین ناموفق";
+        msg.textContent = "ارتباط با سرور زنده برقرار نشد. می‌توانید دوباره تلاش کنید یا کد پشتیبان را برای استاد بفرستید.";
+        retryBtn.classList.remove("hidden");
+        $("backup-code-details").open = true;
+      }
+    }
+
+    let autoRefreshTimer = null;
+    async function fetchLiveResults(silent) {
+      const statusEl = $("t-live-status");
+      const url = (settings.webhookUrl || "").trim();
+      if (!url || !url.startsWith("https://")) {
+        statusEl.className = "status-pill warn";
+        statusEl.textContent = "حالت محلی (بدون سرور زنده)";
+        return;
+      }
+      if (!silent) {
+        statusEl.className = "status-pill info";
+        statusEl.textContent = "در حال دریافت نتایج زنده...";
+      }
+      try {
+        const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const remoteList = Array.isArray(data) ? data : (Array.isArray(data.results) ? data.results : []);
+        const byId = new Map();
+        remoteList.forEach((r) => { if (r && r.id) byId.set(r.id, r); });
+        allResults.forEach((r) => { if (r && r.id && !byId.has(r.id)) byId.set(r.id, r); });
+        allResults = Array.from(byId.values()).sort((a, b) => new Date(b.date) - new Date(a.date));
+        saveJSON(CONFIG.storageKey, allResults);
+        renderTeacherPanel();
+        statusEl.className = "status-pill ok";
+        statusEl.textContent = "🟢 متصل به سرور زنده (" + remoteList.length + " رکورد)";
+        if (!silent) showToast("نتایج زنده به‌روزرسانی شد.");
+      } catch (e) {
+        statusEl.className = "status-pill warn";
+        statusEl.textContent = "⚠️ عدم دسترسی به سرور زنده";
+        if (!silent) showToast("دریافت نتایج زنده ناموفق بود.");
       }
     }
 
@@ -2261,10 +2371,20 @@
           </td>
         `;
         tr.querySelector(".btn-view-det").addEventListener("click", () => openRecordModal(r));
-        tr.querySelector(".btn-del-rec").addEventListener("click", () => {
+        tr.querySelector(".btn-del-rec").addEventListener("click", async () => {
           allResults = allResults.filter((x) => x.id !== r.id);
           saveJSON(CONFIG.storageKey, allResults);
           renderTeacherPanel();
+          const url = (settings.webhookUrl || "").trim();
+          if (url && url.startsWith("https://")) {
+            try {
+              await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "delete", id: r.id })
+              });
+            } catch (e) {}
+          }
           showToast("رکورد حذف شد.");
         });
         body.appendChild(tr);
@@ -2400,6 +2520,7 @@
         state.teacherLoggedIn = true;
         renderTeacherPanel();
         switchView("teacher-panel");
+        fetchLiveResults(true);
         playTone("ok");
       } else {
         $("login-error").textContent = "رمز عبور اشتباه است!";
@@ -2413,7 +2534,38 @@
 
     $("btn-logout").addEventListener("click", () => {
       state.teacherLoggedIn = false;
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+        $("btn-toggle-auto").textContent = "⏱ پایش خودکار: خاموش";
+      }
       switchView("start");
+    });
+
+    $("btn-refresh-live").addEventListener("click", () => fetchLiveResults(false));
+
+    $("btn-toggle-auto").addEventListener("click", () => {
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+        $("btn-toggle-auto").textContent = "⏱ پایش خودکار: خاموش";
+        showToast("پایش زنده خودکار خاموش شد.");
+      } else {
+        fetchLiveResults(true);
+        autoRefreshTimer = setInterval(() => fetchLiveResults(true), 15000);
+        $("btn-toggle-auto").textContent = "🟢 پایش خودکار: روشن (۱۵ث)";
+        showToast("هر ۱۵ ثانیه نتایج جدید دریافت می‌شوند.");
+      }
+    });
+
+    $("btn-retry-sync").addEventListener("click", () => {
+      if (state.lastRecord) {
+        sendToWebhookIfConfigured(state.lastRecord, $("res-code-box").value);
+      }
+    });
+
+    $("btn-copy-gas").addEventListener("click", () => {
+      copyText(APPS_SCRIPT_CODE, "کد Google Apps Script کپی شد!");
     });
 
     $("btn-export-csv").addEventListener("click", exportCSV);
@@ -2526,7 +2678,8 @@
       settings.webhookUrl = wh;
       if (pin) settings.teacherPin = pin;
       saveJSON(CONFIG.settingsKey, settings);
-      showToast("تنظیمات با موفقیت ذخیره شد.");
+      showToast("تنظیمات ذخیره شد؛ در حال تست اتصال...");
+      fetchLiveResults(false);
     });
 
     $("modal-close").addEventListener("click", closeModal);
