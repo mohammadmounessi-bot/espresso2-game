@@ -1,0 +1,3057 @@
+<!DOCTYPE html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>In giro per negozi — Sfida Grammaticale | Nuovo Espresso 2 (Lezione 1)</title>
+  <style>
+    /* =====================================================================
+       NUOVO ESPRESSO 2 — LEZIONE 1: IN GIRO PER NEGOZI
+       Design editoriale italiano, zero dipendenze CDN (veloce in Iran)
+       Interfaccia 100% in italiano + pulsante bandiera 🇮🇷 in ogni sezione
+       ===================================================================== */
+    :root {
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --surface-warm: #f6efe6;
+      --surface-tint: #fdf9f4;
+      --ink: #241916;
+      --ink-muted: #695953;
+      --border: #e6dacd;
+      --terracotta: #b8422b;
+      --terracotta-dark: #93311e;
+      --terracotta-soft: #fae8e3;
+      --olive: #2b644a;
+      --olive-soft: #e3f3eb;
+      --gold: #c98a2c;
+      --gold-soft: #fef4df;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --navy: #1f3a52;
+      --navy-soft: #e5eff7;
+      --radius: 20px;
+      --radius-sm: 13px;
+      --shadow: 0 14px 36px rgba(42, 24, 18, 0.09);
+      --shadow-sm: 0 4px 14px rgba(42, 24, 18, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, #f5e6d7 0%, transparent 42%),
+        radial-gradient(circle at 92% 100%, #efe1d6 0%, transparent 45%),
+        var(--bg);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    .fa {
+      direction: rtl;
+      text-align: right;
+      unicode-bidi: isolate;
+      font-family: "Vazirmatn", "IRANSans", Tahoma, "Segoe UI", Arial, sans-serif;
+      line-height: 1.75;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 16px 56px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Topbar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 45;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--terracotta), #d96b43);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(184, 66, 43, 0.28);
+    }
+
+    .brand-text {
+      min-width: 0;
+      line-height: 1.2;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--terracotta), #d15b3b);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(184, 66, 43, 0.25);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--terracotta-dark), var(--terracotta));
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-warm);
+      border-color: #d3c2b0;
+    }
+
+    .btn-olive {
+      background: var(--olive);
+      color: #fff;
+    }
+    .btn-olive:hover:not(:disabled) { background: #214e39; }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+    .btn-danger:hover:not(:disabled) { background: #fecaca; }
+
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 10px; }
+    .btn-lg { padding: 13px 22px; font-size: 15.5px; width: 100%; }
+
+    .icon-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 9px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover { background: var(--surface-warm); border-color: #cfbda9; }
+    .icon-btn.active {
+      background: var(--olive-soft);
+      border-color: var(--olive);
+      color: var(--olive);
+    }
+
+    /* Per-section Iran Flag Translate Button */
+    .fa-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+    .fa-toggle-btn:hover {
+      border-color: var(--olive);
+      background: var(--olive-soft);
+    }
+    .fa-toggle-btn.open {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: #fff;
+    }
+
+    .fa-drawer {
+      margin-top: 10px;
+      padding: 11px 14px;
+      background: #f2f8f5;
+      border: 1px solid #b7decb;
+      border-right: 4px solid var(--olive);
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: #183d2c;
+      animation: fadeUp 0.2s ease both;
+    }
+
+    /* Cards & Views */
+    .view { animation: fadeUp 0.28s ease both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-warm {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+
+    .flex-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .muted { color: var(--ink-muted); font-size: 13.5px; }
+
+    /* Hero Banner with Real Photo */
+    .hero-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: relative;
+      height: 250px;
+      overflow: hidden;
+      background: #2c1e1a;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(28, 17, 13, 0.15) 0%, rgba(28, 17, 13, 0.82) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 22px 20px;
+      color: #fff;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .hero-title {
+      margin: 0 0 4px;
+      font-size: clamp(24px, 4.2vw, 34px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 14.5px;
+      color: rgba(255, 248, 240, 0.92);
+      max-width: 620px;
+    }
+
+    .hero-body {
+      padding: 22px;
+    }
+
+    /* Form Controls */
+    .entry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .entry-grid { grid-template-columns: 1fr; }
+      .hero-media { height: 210px; }
+      .card, .hero-body { padding: 16px; }
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      font-size: 14.5px;
+      color: var(--ink);
+      background: #fff;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(184, 66, 43, 0.14);
+    }
+
+    /* Boutique Floor Cards (5 Tappe) */
+    .floors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .floor-card {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .floor-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--terracotta);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .floor-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--terracotta-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .floor-meta strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .floor-meta span {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .floor-pill {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--terracotta);
+      background: var(--terracotta-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Visual Boutique Gallery Strip on Start Screen */
+    .gallery-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .gallery-strip { grid-template-columns: 1fr; }
+    }
+
+    .gallery-tile {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      height: 148px;
+      border: 1px solid var(--border);
+    }
+
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 8px 12px;
+      background: linear-gradient(transparent, rgba(24, 15, 11, 0.82));
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Game HUD & Passport */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 580px) {
+      .hud-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .hud-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hud-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .hud-val {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .hud-val.terra { color: var(--terracotta); }
+    .hud-val.gold { color: var(--gold); }
+    .hud-val.olive { color: var(--olive); }
+
+    .passport-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1.5px dashed var(--border);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      transition: all 0.25s ease;
+    }
+
+    .stamp.active {
+      border-style: solid;
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+      color: var(--terracotta-dark);
+    }
+
+    .stamp.done {
+      border-style: solid;
+      border-color: var(--olive);
+      background: var(--olive-soft);
+      color: var(--olive);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e9dfd3;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--terracotta), var(--gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Question Card with Context Photo */
+    .q-banner {
+      position: relative;
+      height: 138px;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .q-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .q-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(28, 17, 13, 0.78) 0%, rgba(28, 17, 13, 0.25) 75%);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #fff;
+    }
+
+    .q-stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      width: fit-content;
+    }
+
+    .q-banner-title {
+      font-size: 16px;
+      font-weight: 800;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .q-prompt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-instruction {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* Special Visual Widgets inside Questions */
+    .color-swatch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0,0,0,0.2);
+      display: inline-block;
+    }
+
+    .distance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      margin: 0 auto 10px;
+    }
+    .distance-badge.near { background: var(--olive-soft); color: var(--olive); border: 1px solid #a7d7c0; }
+    .distance-badge.far { background: var(--navy-soft); color: var(--navy); border: 1px solid #b5cfe6; }
+
+    .vs-board {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .vs-card {
+      background: var(--surface-tint);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .vs-card .vs-emoji { font-size: 26px; display: block; }
+    .vs-card strong { display: block; font-size: 13.5px; }
+    .vs-card span { display: block; font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+
+    .vs-pill {
+      background: var(--terracotta);
+      color: #fff;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .q-sentence-box {
+      background: var(--surface-tint);
+      border: 2px dashed #d7c3ae;
+      border-radius: 16px;
+      padding: 18px 20px;
+      text-align: center;
+      font-size: clamp(18px, 2.8vw, 23px);
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .q-sentence-box .blank {
+      display: inline-block;
+      min-width: 74px;
+      border-bottom: 3px solid var(--terracotta);
+      color: var(--terracotta);
+      padding: 0 6px;
+      margin: 0 4px;
+    }
+
+    .tts-btn {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tts-btn:hover { background: var(--navy-soft); border-color: #9ec0dc; }
+
+    /* Interactive Answer Grids */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .opt-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 56px;
+      transition: all 0.14s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--terracotta);
+      background: var(--terracotta-soft);
+      transform: translateY(-1px);
+    }
+
+    .opt-btn.correct {
+      border-color: var(--olive);
+      background: var(--olive-soft);
+      color: var(--olive);
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .opt-btn:disabled { cursor: default; }
+
+    .type-row {
+      display: flex;
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 520px) {
+      .type-row { flex-direction: column; }
+    }
+
+    .type-input {
+      flex: 1;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .accent-bar {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+
+    .accent-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-warm);
+      color: var(--terracotta-dark);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .accent-chip:hover { background: var(--terracotta-soft); }
+
+    /* Bilingual Feedback Box (ALWAYS IT + FA) */
+    .feedback-box {
+      margin-top: 16px;
+      border-radius: 15px;
+      padding: 15px 17px;
+      border: 1.5px solid transparent;
+      animation: fadeUp 0.2s ease both;
+    }
+
+    .feedback-box.ok {
+      background: var(--olive-soft);
+      border-color: #93d1b3;
+      color: #143c29;
+    }
+
+    .feedback-box.bad {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .fb-head {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .fb-it {
+      font-size: 14px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed rgba(0, 0, 0, 0.14);
+    }
+
+    .fb-fa {
+      font-size: 13.5px;
+    }
+
+    /* Results Screen */
+    .result-banner {
+      position: relative;
+      height: 190px;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .result-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .result-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(28, 17, 13, 0.2), rgba(28, 17, 13, 0.82));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px 20px;
+      color: #fff;
+    }
+
+    .score-ring {
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(var(--terracotta) 0%, var(--terracotta) var(--pct, 0%), #e8ddd0 var(--pct, 0%));
+      position: relative;
+      box-shadow: 0 8px 22px rgba(184, 66, 43, 0.2);
+    }
+
+    .score-ring::after {
+      content: "";
+      position: absolute;
+      inset: 11px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .score-ring-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .score-ring-inner strong {
+      display: block;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--terracotta);
+    }
+
+    .score-ring-inner span {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    @media (max-width: 600px) {
+      .stat-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-card {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .stat-card strong { display: block; font-size: 20px; font-weight: 900; }
+    .stat-card span { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+
+    .bar-chart { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 185px 1fr 48px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    @media (max-width: 520px) {
+      .bar-row { grid-template-columns: 135px 1fr 42px; font-size: 12px; }
+    }
+    .bar-track { height: 13px; background: #eadfd3; border-radius: 999px; overflow: hidden; }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--terracotta), var(--gold));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .status-pill.ok { background: var(--olive-soft); color: var(--olive); }
+    .status-pill.warn { background: var(--gold-soft); color: #8c5c10; }
+    .status-pill.info { background: var(--navy-soft); color: var(--navy); }
+
+    .mistake-item {
+      border: 1px solid #fecaca;
+      background: #fff7f7;
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      font-size: 13.5px;
+    }
+
+    /* Teacher Dashboard */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--terracotta);
+      border-bottom-color: var(--terracotta);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-warm);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-weight: 800;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .code-box {
+      width: 100%;
+      background: #231916;
+      color: #f8ede3;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      word-break: break-all;
+      resize: none;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 15, 11, 0.58);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 22px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28);
+      animation: fadeUp 0.2s ease both;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+      z-index: 120;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="container">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-emblem">🛍️</div>
+        <div class="brand-text">
+          <div class="brand-title">In giro per negozi</div>
+          <div class="brand-sub">Nuovo Espresso 2 • Lezione 1 • Grammatica</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-global-fa" class="icon-btn" type="button" title="Mostra/nascondi traduzione persiana">🇮🇷</button>
+        <button id="btn-sound" class="icon-btn" type="button" title="Audio effetti">🔊</button>
+        <button id="btn-home" class="btn btn-secondary btn-sm hidden" type="button">Home</button>
+        <button id="btn-teacher" class="btn btn-secondary btn-sm" type="button">🔐 Docente</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: START / BOUTIQUE ENTRANCE -->
+    <section id="view-start" class="view">
+      <div class="card hero-card">
+        <div class="hero-media">
+          <img data-img-key="hero" alt="Boutique italiana a Roma" />
+          <div class="hero-overlay">
+            <div class="flex-between">
+              <span class="hero-tag">🇮🇹 Sfida Grammaticale • 5 Tappe • 28 Domande</span>
+              <button class="fa-toggle-btn" data-fa-target="fa-hero" type="button">🇮🇷 فارسی</button>
+            </div>
+            <div>
+              <h1 class="hero-title">Benvenuti in Boutique!</h1>
+              <p class="hero-sub">
+                Colori, verbo piacere, pronomi indiretti, questo/quello, troppo, imperativo (tu) e comparativi.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-body">
+          <div id="fa-hero" class="fa-drawer fa hidden" style="margin-top: 0; margin-bottom: 16px;">
+            <strong>خوش آمدید به چالش گرامری درس اول کتاب اسپرسو ۲ (In giro per negozi)!</strong><br />
+            در این بازی ۵ مرحله‌ای تمام نکات گرامری درس اول (تطابق رنگ‌ها، فعل piacere، ضمایر غیرمستقیم، questo/quello، قید troppo، فعل امری tu و صفات تفضیلی) را تمرین می‌کنید. نتیجه شما به‌طور خودکار در پنل استاد ثبت می‌شود.
+          </div>
+
+          <div class="entry-grid">
+            <div class="field">
+              <label for="student-name">Nome e cognome *</label>
+              <input id="student-name" class="input" type="text" placeholder="Es. Sara Mohammadi" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="student-group">Corso / Orario (opzionale)</label>
+              <input id="student-group" class="input" type="text" placeholder="Es. Gruppo A2 - Sabato" />
+            </div>
+          </div>
+
+          <button id="btn-start-full" class="btn btn-primary btn-lg" type="button">
+            ✨ Inizia il Tour Completo (5 Tappe • 28 Domande)
+          </button>
+          <p id="start-error" style="color: var(--danger); font-size: 13px; font-weight: 700; min-height: 20px; margin: 8px 0 0;"></p>
+
+          <!-- Visual Preview Gallery -->
+          <div class="gallery-strip">
+            <div class="gallery-tile">
+              <img data-img-key="flatlay" alt="Abbigliamento italiano" />
+              <div class="gallery-caption">🎨 Tappa 1–3: Colori, Piacere, Questo &amp; Quello</div>
+            </div>
+            <div class="gallery-tile">
+              <img data-img-key="interior" alt="Interno della boutique" />
+              <div class="gallery-caption">⚡ Tappa 4–5: Imperativo (tu) &amp; Comparativi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floor Selector Card -->
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <strong style="font-size: 16px;">🗺️ Oppure scegli una singola tappa grammaticale</strong>
+            <div class="muted">Allenati su un argomento specifico prima della sfida completa.</div>
+          </div>
+          <button class="fa-toggle-btn" data-fa-target="fa-floors" type="button">🇮🇷 فارسی</button>
+        </div>
+        <div id="fa-floors" class="fa-drawer fa hidden">
+          می‌توانید به‌جای اجرای کل بازی، روی هر یک از ۵ مرحله زیر کلیک کنید تا فقط همان مبحث گرامری را جداگانه تمرین کنید.
+        </div>
+        <div id="floors-grid" class="floors-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: GAMEPLAY -->
+    <section id="view-game" class="view hidden">
+      <div class="hud-grid">
+        <div class="hud-box">
+          <div class="hud-label">Studente</div>
+          <div class="hud-val" id="hud-name" style="font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">-</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">Domanda</div>
+          <div class="hud-val terra" id="hud-progress">1 / 28</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">Punti XP</div>
+          <div class="hud-val olive" id="hud-score">0</div>
+        </div>
+        <div class="hud-box">
+          <div class="hud-label">Combo 🔥</div>
+          <div class="hud-val gold" id="hud-streak">0 (x1)</div>
+        </div>
+      </div>
+
+      <!-- Boutique Passport Stamps -->
+      <div class="passport-bar" id="passport-bar"></div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="card" id="question-card">
+        <div class="q-banner">
+          <img id="q-banner-img" data-img-key="flatlay" alt="Scena boutique" />
+          <div class="q-banner-overlay">
+            <div class="flex-between">
+              <span class="q-stage-pill" id="q-stage-pill">Tappa 1</span>
+              <button class="fa-toggle-btn" data-fa-target="fa-question" type="button" style="background: rgba(255,255,255,0.92);">🇮🇷 فارسی</button>
+            </div>
+            <div class="q-banner-title" id="q-stage-title">La Boutique dei Colori</div>
+          </div>
+        </div>
+
+        <div id="fa-question" class="fa-drawer fa hidden" style="margin-top: 0; margin-bottom: 12px;"></div>
+
+        <div class="q-prompt-row">
+          <span class="q-instruction" id="q-instruction">Completa la frase:</span>
+          <span class="muted" id="q-mode-tag" style="font-size: 12px; font-weight: 700;">Scelta rapida</span>
+        </div>
+
+        <!-- Dynamic Visual Aids (Color swatches / Distance indicator / VS Comparatives board) -->
+        <div id="q-visual-aid"></div>
+
+        <div class="q-sentence-box">
+          <div id="q-sentence">...</div>
+          <button id="btn-tts" class="tts-btn" type="button">🔊 Ascolta la frase</button>
+        </div>
+
+        <!-- Interactive Options or Input -->
+        <div id="q-interactive"></div>
+
+        <!-- Bilingual Feedback (ALWAYS IT + FA) -->
+        <div id="q-feedback" class="feedback-box hidden"></div>
+
+        <div class="flex-between" style="margin-top: 16px;">
+          <span class="muted" id="q-hint-note" style="font-size: 12px;"></span>
+          <button id="btn-next" class="btn btn-primary hidden" type="button">Avanti →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS -->
+    <section id="view-result" class="view hidden">
+      <div class="card">
+        <div class="result-banner">
+          <img data-img-key="cafe" alt="Caffè in piazza dopo lo shopping" />
+          <div class="result-banner-overlay">
+            <div class="flex-between">
+              <span class="hero-tag" id="res-rank-pill">👑 Stilista d'Italiano</span>
+              <button class="fa-toggle-btn" data-fa-target="fa-result" type="button" style="background: rgba(255,255,255,0.92);">🇮🇷 فارسی</button>
+            </div>
+            <h2 style="margin: 8px 0 2px; font-size: 24px;" id="res-title">Ottimo lavoro!</h2>
+            <p style="margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.9);" id="res-subtitle"></p>
+          </div>
+        </div>
+
+        <div id="fa-result" class="fa-drawer fa hidden" style="margin-top: 0; margin-bottom: 14px;">
+          <strong>کارنامه پایان بازی شما آماده است!</strong><br />
+          نتیجه شما به‌طور خودکار در سامانه استاد ثبت می‌شود. در پایین می‌توانید درصد تسلط خود را در هر مبحث گرامری و توضیح دوزبانه اشتباهات را مرور کنید.
+        </div>
+
+        <div class="score-ring" id="res-ring">
+          <div class="score-ring-inner">
+            <strong id="res-pct">0%</strong>
+            <span id="res-fraction">0 / 28</span>
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-card">
+            <strong id="res-points">0</strong>
+            <span>Punti XP</span>
+          </div>
+          <div class="stat-card">
+            <strong id="res-correct">0</strong>
+            <span>Risposte esatte</span>
+          </div>
+          <div class="stat-card">
+            <strong id="res-streak">0</strong>
+            <span>Max Combo 🔥</span>
+          </div>
+          <div class="stat-card">
+            <strong id="res-time">0s</strong>
+            <span>Tempo</span>
+          </div>
+        </div>
+
+        <div class="card-warm">
+          <strong style="font-size: 14px;">📊 Precisione per argomento grammaticale:</strong>
+          <div class="bar-chart" id="res-round-bars"></div>
+        </div>
+      </div>
+
+      <!-- Live Auto-Sync Card -->
+      <div class="card">
+        <div class="flex-between" style="margin-bottom: 8px;">
+          <strong style="font-size: 15.5px;">📡 Invio automatico al docente</strong>
+          <div class="btn-group">
+            <span id="webhook-status" class="status-pill info">Invio in corso...</span>
+            <button class="fa-toggle-btn" data-fa-target="fa-sync" type="button">🇮🇷 فارسی</button>
+          </div>
+        </div>
+        <p id="res-submit-msg" class="muted" style="margin: 0 0 12px;">
+          Il tuo risultato viene registrato automaticamente nel pannello del docente.
+        </p>
+        <div id="fa-sync" class="fa-drawer fa hidden" style="margin-bottom: 12px;">
+          نتیجه شما به‌صورت زنده و خودکار به پنل استاد ارسال می‌شود و نیازی به کپی یا ارسال دستی کد نیست (مگر اینکه اینترنت شما قطع شده باشد).
+        </div>
+        <div class="btn-group">
+          <button id="btn-retry-sync" class="btn btn-primary btn-sm hidden" type="button">🔄 Riprova invio</button>
+          <button id="btn-play-again" class="btn btn-secondary" type="button">🔄 Gioca di nuovo</button>
+        </div>
+
+        <details id="backup-code-details" style="margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 10px;">
+          <summary style="cursor: pointer; font-size: 12.5px; color: var(--ink-muted); font-weight: 700;">
+            Codice di riserva (solo se la connessione era assente)
+          </summary>
+          <textarea id="res-code-box" class="code-box" rows="2" readonly style="margin-top: 8px;"></textarea>
+          <div class="btn-group" style="margin-top: 8px;">
+            <button id="btn-copy-code" class="btn btn-secondary btn-sm" type="button">📋 Copia codice</button>
+          </div>
+        </details>
+      </div>
+
+      <!-- Mistakes Review -->
+      <div class="card" id="res-mistakes-card">
+        <div class="flex-between" style="margin-bottom: 10px;">
+          <strong style="font-size: 16px;">📚 Ripasso degli errori (spiegazione bilingue)</strong>
+          <button class="fa-toggle-btn" data-fa-target="fa-mistakes" type="button">🇮🇷 فارسی</button>
+        </div>
+        <div id="fa-mistakes" class="fa-drawer fa hidden" style="margin-bottom: 12px;">
+          در این بخش تمام سوال‌هایی را که اشتباه پاسخ داده‌اید همراه با پاسخ صحیح و توضیح گرامری دوزبانه می‌بینید.
+        </div>
+        <div id="res-mistakes-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: TEACHER LOGIN -->
+    <section id="view-teacher-login" class="view hidden">
+      <div class="card" style="max-width: 440px; margin: 22px auto;">
+        <div class="flex-between" style="margin-bottom: 10px;">
+          <span class="status-pill info">🔐 Area Docente</span>
+          <button class="fa-toggle-btn" data-fa-target="fa-login" type="button">🇮🇷 فارسی</button>
+        </div>
+        <h2 style="margin: 4px 0 6px;">Accesso Pannello Docente</h2>
+        <p class="muted" style="margin: 0 0 14px;">Inserisci il PIN del docente per visualizzare i risultati in tempo reale.</p>
+        <div id="fa-login" class="fa-drawer fa hidden" style="margin-bottom: 14px;">
+          برای مشاهده نتایج زنده شاگردان، رمز عبور استاد را وارد کنید.
+        </div>
+        <div class="field" style="margin-bottom: 10px;">
+          <label for="teacher-pin-input">PIN Docente</label>
+          <input id="teacher-pin-input" class="input" type="password" placeholder="••••••" />
+        </div>
+        <p id="login-error" style="color: var(--danger); font-size: 13px; font-weight: 700; min-height: 20px; margin: 0 0 10px;"></p>
+        <button id="btn-login-submit" class="btn btn-primary btn-lg" type="button">Accedi al pannello</button>
+      </div>
+    </section>
+
+    <!-- VIEW 5: TEACHER DASHBOARD -->
+    <section id="view-teacher-panel" class="view hidden">
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <div class="btn-group" style="margin-bottom: 6px;">
+              <span class="status-pill info">👩‍🏫 Pannello Docente</span>
+              <span id="t-live-status" class="status-pill warn">Connessione...</span>
+              <button class="fa-toggle-btn" data-fa-target="fa-teacher" type="button">🇮🇷 فارسی</button>
+            </div>
+            <h2 style="margin: 0; font-size: 21px;">Risultati in diretta — Lezione 1</h2>
+          </div>
+          <div class="btn-group">
+            <button id="btn-refresh-live" class="btn btn-primary btn-sm" type="button">🔄 Aggiorna live</button>
+            <button id="btn-toggle-auto" class="btn btn-secondary btn-sm" type="button">⏱ Auto: OFF</button>
+            <button id="btn-export-csv" class="btn btn-olive btn-sm" type="button">📥 Excel (CSV)</button>
+            <button id="btn-logout" class="btn btn-secondary btn-sm" type="button">Esci</button>
+          </div>
+        </div>
+
+        <div id="fa-teacher" class="fa-drawer fa hidden">
+          <strong>داشبورد زنده استاد:</strong> نتایج شاگردان به محض پایان بازی اینجا ثبت می‌شوند. می‌توانید فقط نتایج درس ۱ یا همه درس‌ها را فیلتر کنید، روی «Dettagli» بزنید تا اشتباهات هر شاگرد را ببینید، پایش خودکار (هر ۱۵ ثانیه) را روشن کنید یا خروجی اکسل بگیرید.
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-card">
+            <strong id="t-count">0</strong>
+            <span>Studenti</span>
+          </div>
+          <div class="stat-card">
+            <strong id="t-avg">0%</strong>
+            <span>Media classe</span>
+          </div>
+          <div class="stat-card">
+            <strong id="t-best">0%</strong>
+            <span>Miglior punteggio</span>
+          </div>
+          <div class="stat-card">
+            <strong id="t-weakest" style="font-size: 13px;">-</strong>
+            <span>Argomento più difficile</span>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="results" type="button">📊 Risultati Live</button>
+          <button class="tab-btn" data-tab="import" type="button">➕ Importa codice</button>
+          <button class="tab-btn" data-tab="settings" type="button">⚙️ Impostazioni</button>
+        </div>
+
+        <!-- Tab 1: Results -->
+        <div id="tab-results">
+          <div class="card-warm" style="margin-bottom: 14px;">
+            <strong style="font-size: 13.5px;">Media della classe per argomento (Lezione 1):</strong>
+            <div class="bar-chart" id="t-round-bars"></div>
+          </div>
+
+          <div class="flex-between" style="margin-bottom: 10px;">
+            <div class="btn-group">
+              <input id="t-search" class="input" type="text" placeholder="Cerca studente o corso..." style="max-width: 240px; padding: 8px 12px; font-size: 13.5px;" />
+              <select id="t-lesson-filter" class="select" style="width: auto; padding: 8px 12px; font-size: 13px;">
+                <option value="L1" selected>Solo Lezione 1</option>
+                <option value="ALL">Tutte le lezioni</option>
+              </select>
+            </div>
+            <button id="btn-clear-local" class="btn btn-danger btn-sm" type="button">🗑️ Pulisci cache locale</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Studente</th>
+                  <th>Corso</th>
+                  <th>Data</th>
+                  <th>Tappa</th>
+                  <th>Esatte</th>
+                  <th>%</th>
+                  <th>Tempo</th>
+                  <th>Azioni</th>
+                </tr>
+              </thead>
+              <tbody id="t-table-body"></tbody>
+            </table>
+          </div>
+          <p id="t-empty-msg" class="muted hidden" style="text-align: center; padding: 24px 0;">
+            Nessun risultato registrato per questo filtro.
+          </p>
+        </div>
+
+        <!-- Tab 2: Import Backup Code -->
+        <div id="tab-import" class="hidden">
+          <p class="muted" style="margin-top: 0;">Incolla eventuali codici di riserva (<code>ESP2L1-...</code>) inviati offline:</p>
+          <textarea id="import-code-input" class="textarea" rows="4" placeholder="ESP2L1-..."></textarea>
+          <div class="btn-group" style="margin-top: 10px;">
+            <button id="btn-import-codes" class="btn btn-primary" type="button">Aggiungi alla tabella</button>
+          </div>
+          <p id="import-msg" style="margin-top: 10px; font-size: 13.5px; font-weight: 700;"></p>
+        </div>
+
+        <!-- Tab 3: Settings -->
+        <div id="tab-settings" class="hidden">
+          <div class="card-warm">
+            <div class="field" style="margin-bottom: 12px;">
+              <label for="setting-webhook">URL Database Live (Google Apps Script)</label>
+              <input id="setting-webhook" class="input" type="url" />
+            </div>
+            <div class="field" style="margin-bottom: 12px;">
+              <label for="setting-pin">PIN Docente (questo dispositivo)</label>
+              <input id="setting-pin" class="input" type="text" />
+            </div>
+            <button id="btn-save-settings" class="btn btn-primary" type="button">Salva e verifica connessione</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="flex-between" style="margin-bottom: 12px;">
+        <strong id="modal-title" style="font-size: 16px;">Dettagli</strong>
+        <button id="modal-close" class="icon-btn" type="button" style="height: 32px; min-width: 32px;">✕</button>
+      </div>
+      <div id="modal-body"></div>
+      <div id="modal-footer" class="btn-group" style="margin-top: 16px; justify-content: flex-end;"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    /* =====================================================================
+       ⚙️ CONFIGURAZIONE PRINCIPALE (MODIFICABILE DAL DOCENTE)
+       ===================================================================== */
+    const CONFIG = {
+      lessonCode: "L1",
+      teacherPin: "123456",
+      webhookUrl: "https://script.google.com/macros/s/AKfycbwIgQtYJwJr-1ZtnDlnWyxmHwbfqojCLYMO7UTYBltcwlVm4-nGbw7IvwA-o5WSsR7I/exec",
+      storageKey: "espresso2_l1_results_v1",
+      settingsKey: "espresso2_l1_settings_v1"
+    };
+
+    const IMAGES = {
+      hero: "./hero_boutique.jpg",
+      flatlay: "./flatlay_items.jpg",
+      interior: "./interior_shop.jpg",
+      cafe: "./cafe_win.jpg"
+    };
+
+    /* =====================================================================
+       🗺️ 5 TAPPE GRAMMATICALI — TUTTA LA GRAMMATICA DI LEZIONE 1 (ESPRESSO 2)
+       ===================================================================== */
+    const ROUNDS = [
+      {
+        id: "t1", icon: "🎨", img: IMAGES.flatlay,
+        title: "La Boutique dei Colori",
+        subtitle: "Accordo dei colori & colori invariabili",
+        faDesc: "تطابق رنگ‌ها با اسم (مفرد/جمع، مذکر/مؤنث) و رنگ‌های ثابت مثل blu و rosa."
+      },
+      {
+        id: "t2", icon: "❤️", img: IMAGES.interior,
+        title: "Mi piace & Pronomi Indiretti",
+        subtitle: "Piacere, pronomi atoni (mi/ti/gli/le/Le) e tonici (a me...)",
+        faDesc: "فعل piacere (مفرد و جمع)، ضمایر غیرمستقیم بدون تکیه و با تکیه، و افعال stare bene و sembrare."
+      },
+      {
+        id: "t3", icon: "🛍️", img: IMAGES.hero,
+        title: "Questo, Quello & Troppo",
+        subtitle: "Aggettivi/pronomi dimostrativi e l'avverbio troppo",
+        faDesc: "صفات و ضمایر اشاره (دور و نزدیک: questo/quello/quel/quegli) و کاربرد قید troppo."
+      },
+      {
+        id: "t4", icon: "✨", img: IMAGES.interior,
+        title: "Lo Stilista Comanda!",
+        subtitle: "L'imperativo informale (2ª persona singolare: tu)",
+        faDesc: "فعل امری غیررسمی برای tu: افعال -are با a و افعال -ere/-ire با i و شکل‌های بی‌قاعده."
+      },
+      {
+        id: "t5", icon: "⚖️", img: IMAGES.flatlay,
+        title: "Sfida dei Comparativi",
+        subtitle: "Comparativi di maggioranza e minoranza (più/meno... di/che)",
+        faDesc: "ساختارهای مقایسه‌ای (تفضیلی برتری و کمتری): più/meno ... di و che."
+      }
+    ];
+
+    /* =====================================================================
+       📚 BANCA DOMANDE COMPLETA (28 DOMANDE — COPERTURA 100% LEZIONE 1)
+       ===================================================================== */
+    const QUESTIONS = [
+      // ==================== TAPPA 1: I COLORI (5) ====================
+      {
+        id: "l1_t1_1", round: "t1", type: "choice",
+        instruction: "Scegli la desinenza corretta per i colori:",
+        faPrompt: "شکل درست رنگ‌ها را با توجه به جنسیت و جمع بودن لباس‌ها انتخاب کنید.",
+        swatches: [{ name: "pantaloni", hex: "#1f2937" }, { name: "giacca", hex: "#f9fafb" }],
+        sentence: "Martina oggi indossa dei pantaloni ___ e una giacca ___.",
+        tts: "Martina oggi indossa dei pantaloni neri e una giacca bianca.",
+        options: ["neri / bianca", "nero / bianco", "nere / bianche", "neri / biance"],
+        answer: "neri / bianca",
+        tipIt: "«Pantaloni» è maschile plurale (neri); «giacca» è femminile singolare (bianca).",
+        tipFa: "«pantaloni» مذکر جمع است ← neri؛ «giacca» مؤنث مفرد است ← bianca."
+      },
+      {
+        id: "l1_t1_2", round: "t1", type: "choice",
+        instruction: "Attenzione ai colori invariabili!",
+        faPrompt: "به رنگ‌های تغییرناپذیر (invariabili) دقت کنید!",
+        swatches: [{ name: "gonna", hex: "#1d4ed8" }, { name: "camicetta", hex: "#f472b6" }],
+        sentence: "Eva porta spesso una gonna ___ e una camicetta ___.",
+        tts: "Eva porta spesso una gonna blu e una camicetta rosa.",
+        options: ["blu / rosa", "blua / rosa", "blu / rose", "blui / roso"],
+        answer: "blu / rosa",
+        tipIt: "«Blu», «rosa», «viola» e «beige» sono invariabili: non cambiano mai!",
+        tipFa: "رنگ‌های blu، rosa، viola و beige ثابت‌اند و هرگز برای مذکر، مؤنث یا جمع تغییر نمی‌کنند."
+      },
+      {
+        id: "l1_t1_3", round: "t1", type: "choice",
+        instruction: "Completa l'accordo al femminile plurale:",
+        faPrompt: "تطابق رنگ‌ها را برای اسم مؤنث جمع (le gonne) کامل کنید.",
+        swatches: [{ name: "gonne", hex: "#eab308" }, { name: "gonne", hex: "#16a34a" }],
+        sentence: "A Giuliana piacciono le gonne ___ e quelle ___.",
+        tts: "A Giuliana piacciono le gonne gialle e quelle verdi.",
+        options: ["gialle / verdi", "gialli / verde", "gialle / verde", "gialla / verdi"],
+        answer: "gialle / verdi",
+        tipIt: "Con «le gonne» (fem. pl.): giallo → gialle; verde (in -e) → verdi (sia maschile che femminile plurale).",
+        tipFa: "رنگ‌های ختم به -o در مؤنث جمع -e می‌گیرند (gialle) و رنگ‌های ختم به -e مثل verde در هر دو جمع -i می‌گیرند (verdi)."
+      },
+      {
+        id: "l1_t1_4", round: "t1", type: "choice",
+        instruction: "Scegli le forme corrette per «pantaloni» e «pullover»:",
+        faPrompt: "حالت درست رنگ خاکستری (جمع) و قرمز (مفرد) را انتخاب کنید.",
+        swatches: [{ name: "pantaloni", hex: "#6b7280" }, { name: "pullover", hex: "#dc2626" }],
+        sentence: "Franco indossa volentieri i pantaloni ___ con un pullover ___.",
+        tts: "Franco indossa volentieri i pantaloni grigi con un pullover rosso.",
+        options: ["grigi / rosso", "grigii / rossi", "grigio / rosso", "grige / rossa"],
+        answer: "grigi / rosso",
+        tipIt: "«Grigio» al maschile plurale perde una «i» e diventa «grigi»; «un pullover» è maschile singolare (rosso).",
+        tipFa: "جمع مذکر grigio به شکل grigi (با یک i) نوشته می‌شود؛ و pullover مفرد مذکر است (rosso)."
+      },
+      {
+        id: "l1_t1_5", round: "t1", type: "choice",
+        instruction: "Completa con il colore corretto per «vestito»:",
+        faPrompt: "شکل درست رنگ قهوه‌ای را برای اسم مفرد مذکر (un vestito) انتخاب کنید.",
+        swatches: [{ name: "vestito", hex: "#78350f" }],
+        sentence: "Sergio per andare in ufficio mette un vestito ___.",
+        tts: "Sergio per andare in ufficio mette un vestito marrone.",
+        options: ["marrone", "marroni", "marrono", "marrona"],
+        answer: "marrone",
+        tipIt: "«Marrone» termina in -e al singolare (sia maschile che femminile) e in -i al plurale (marroni).",
+        tipFa: "رنگ marrone در مفرد (مذکر و مؤنث) به -e ختم می‌شود و در جمع به marroni تبدیل می‌شود."
+      },
+
+      // ==================== TAPPA 2: PIACERE & PRONOMI INDIRETTI (7) ====================
+      {
+        id: "l1_t2_1", round: "t2", type: "choice",
+        instruction: "Completa con la forma giusta di «piacere»:",
+        faPrompt: "به مفرد یا جمع بودن چیزی که دوست داریم دقت کنید (i jeans = جمع).",
+        sentence: "A me ___ moltissimo i jeans stretti!",
+        tts: "A me piacciono moltissimo i jeans stretti!",
+        options: ["piacciono", "piace", "piaccio", "piacete"],
+        answer: "piacciono",
+        tipIt: "«I jeans» è plurale, quindi il verbo «piacere» va alla 3ª persona plurale: piacciono.",
+        tipFa: "فعل piacere با چیزی که مورد علاقه است مطابقت می‌کند؛ چون i jeans جمع است ← piacciono."
+      },
+      {
+        id: "l1_t2_2", round: "t2", type: "choice",
+        instruction: "Scegli il pronome indiretto atono giusto (3ª persona femm.):",
+        faPrompt: "ضمیر غیرمستقیم مناسب برای «Marina» (مؤنث مفرد) چیست؟",
+        sentence: "Marina non indossa le gonne. Dice che non ___ stanno bene.",
+        tts: "Marina non indossa le gonne. Dice che non le stanno bene.",
+        options: ["le", "gli", "la", "li"],
+        answer: "le",
+        tipIt: "Per «a lei» (Marina) si usa il pronome indiretto atono «le».",
+        tipFa: "برای ضمیر مؤنث «به او» (a lei) از ضمیر غیرمستقیم بدون تکیه «le» استفاده می‌کنیم."
+      },
+      {
+        id: "l1_t2_3", round: "t2", type: "choice",
+        instruction: "Forma di cortesia (Signora = Lei):",
+        faPrompt: "خطاب محترمانه به «Signora» است؛ کدام ضمیر غیرمستقیم درست است؟",
+        sentence: "Signora, ___ piacciono questi pantaloni?",
+        tts: "Signora, Le piacciono questi pantaloni?",
+        options: ["Le", "ti", "vi", "gli"],
+        answer: "Le",
+        tipIt: "Nella forma di cortesia (Lei), il pronome indiretto è «Le» (con la maiuscola).",
+        tipFa: "در حالت رسمی و محترمانه (Lei / شما)، ضمیر غیرمستقیم «Le» است (معمولاً با حرف بزرگ)."
+      },
+      {
+        id: "l1_t2_4", round: "t2", type: "choice",
+        instruction: "Scegli il pronome indiretto per «Giovanni» (a lui):",
+        faPrompt: "ضمیر غیرمستقیم مناسب برای «Giovanni» (مذکر مفرد) کدام است؟",
+        sentence: "Giovanni preferisce i pantaloni sportivi, ___ piacciono soprattutto i jeans.",
+        tts: "Giovanni preferisce i pantaloni sportivi, gli piacciono soprattutto i jeans.",
+        options: ["gli", "le", "lo", "ci"],
+        answer: "gli",
+        tipIt: "Per «a lui» (Giovanni) si usa «gli».",
+        tipFa: "برای مذکر مفرد «به او» (a lui) از ضمیر غیرمستقیم «gli» استفاده می‌شود."
+      },
+      {
+        id: "l1_t2_5", round: "t2", type: "choice",
+        instruction: "Scegli il pronome indiretto per «Roberto e Giulio» (a loro):",
+        faPrompt: "برای «Roberto e Giulio» (به آن‌ها = a loro) کدام ضمیر در ایتالیایی مدرن به کار می‌رود؟",
+        sentence: "Roberto e Giulio non mettono mai i jeans. ___ piace essere eleganti.",
+        tts: "Roberto e Giulio non mettono mai i jeans. Gli piace essere eleganti.",
+        options: ["Gli", "Le", "Vi", "Li"],
+        answer: "Gli",
+        tipIt: "Nell'italiano parlato e in Nuovo Espresso, «gli» si usa anche per «a loro» (e «piace» è singolare davanti a un infinito!).",
+        tipFa: "در ایتالیایی امروزی برای «a loro» از «gli» استفاده می‌شود؛ همچنین قبل از مصدر (essere) فعل piacere همیشه مفرد است."
+      },
+      {
+        id: "l1_t2_6", round: "t2", type: "choice",
+        instruction: "Contrasto con i pronomi indiretti tonici (a me / a te / a lei):",
+        faPrompt: "برای تأکید و مقایسه بین دو نفر، از ضمیر با تکیه (tonico) بعد از حرف اضافه «a» استفاده کنید:",
+        sentence: "A me questa gonna piace molto, ma non so se piace a ___ (la mia ragazza).",
+        tts: "A me questa gonna piace molto, ma non so se piace a lei.",
+        options: ["lei", "le", "la", "gli"],
+        answer: "lei",
+        tipIt: "Dopo la preposizione «a» si usa sempre il pronome tonico: a me, a te, a lui, a lei, a noi, a voi, a loro.",
+        tipFa: "پس از حرف اضافه «a» برای تأکید همیشه ضمیر tonico می‌آید: a lei (و نه a le!)."
+      },
+      {
+        id: "l1_t2_7", round: "t2", type: "choice",
+        instruction: "Completa il dialogo con «sembrare» e il pronome giusto:",
+        faPrompt: "دوستتان درباره یک پالتو از «Sabrina» (تو) می‌پرسد؛ چه ضمیری می‌گذارد؟",
+        sentence: "Sabrina, come ___ sembra questo cappotto? ___ piace?",
+        tts: "Sabrina, come ti sembra questo cappotto? Ti piace?",
+        options: ["ti / Ti", "mi / Mi", "le / Le", "vi / Vi"],
+        answer: "ti / Ti",
+        tipIt: "Parlando direttamente a Sabrina (tu), usiamo «ti»: come ti sembra? ti piace?",
+        tipFa: "چون مستقیماً با سابرینا (tu) صحبت می‌کنیم، از ضمیر غیرمستقیم «ti» استفاده می‌شود."
+      },
+
+      // ==================== TAPPA 3: QUESTO / QUELLO & TROPPO (6) ====================
+      {
+        id: "l1_t3_1", round: "t3", type: "choice",
+        instruction: "Aggettivo dimostrativo «quello» (segue gli articoli determinativi!):",
+        faPrompt: "صفت اشاره «quello» دقیقاً مثل حرف تعریف معین (lo/gli) تغییر می‌کند؛ برای «stivali» (جمع مذکر با s+همخوان) چیست؟",
+        distance: "far",
+        sentence: "Guarda in vetrina: mi piacciono tantissimo ___ stivali di pelle!",
+        tts: "Guarda in vetrina: mi piacciono tantissimo quegli stivali di pelle!",
+        options: ["quegli", "quei", "quelli", "questi"],
+        answer: "quegli",
+        tipIt: "Come «gli stivali», l'aggettivo dimostrativo davanti a s + consonante al plurale è «quegli».",
+        tipFa: "چون حرف تعریف stivali می‌شود «gli stivali»، صفت اشاره دور آن هم «quegli stivali» است."
+      },
+      {
+        id: "l1_t3_2", round: "t3", type: "choice",
+        instruction: "Aggettivo dimostrativo davanti a consonante normale:",
+        faPrompt: "صفت اشاره دور برای «vestito» (مذکر مفرد با حرف تعریف il) کدام است؟",
+        distance: "far",
+        sentence: "Quanto costa ___ vestito rosso là in fondo?",
+        tts: "Quanto costa quel vestito rosso là in fondo?",
+        options: ["quel", "quello", "quell'", "questo"],
+        answer: "quel",
+        tipIt: "Davanti a un nome maschile singolare che prende «il» (il vestito), si usa «quel».",
+        tipFa: "قبل از اسامی مذکر مفردی که حرف تعریف il می‌گیرند، از شکل کوتاه «quel» استفاده می‌شود."
+      },
+      {
+        id: "l1_t3_3", round: "t3", type: "choice",
+        instruction: "Pronome dimostrativo (senza il nome dopo!):",
+        faPrompt: "وقتی quello جانشین اسم می‌شود (ضمیر)، فقط آخرش به o/a/i/e ختم می‌شود؛ برای «il vestito» چیست؟",
+        distance: "far",
+        sentence: "Mi piace il vestito giallo, ma non ___ verde.",
+        tts: "Mi piace il vestito giallo, ma non quello verde.",
+        options: ["quello", "quel", "quella", "quelli"],
+        answer: "quello",
+        tipIt: "Quando «quello» è pronome (sostituisce «vestito»), usa le forme piene: quello, quella, quelli, quelle.",
+        tipFa: "وقتی اسم بعدش تکرار نمی‌شود (ضمیر اشاره)، فرم کامل می‌آید: quello (نه quel!)."
+      },
+      {
+        id: "l1_t3_4", round: "t3", type: "choice",
+        instruction: "Pronome dimostrativo al femminile plurale:",
+        faPrompt: "ضمیر اشاره مناسب به جای «le scarpe» (مؤنث جمع) کدام است؟",
+        distance: "far",
+        sentence: "Preferisci le scarpe basse o ___ con il tacco alto?",
+        tts: "Preferisci le scarpe basse o quelle con il tacco alto?",
+        options: ["quelle", "quelli", "quella", "quei"],
+        answer: "quelle",
+        tipIt: "«Le scarpe» è femminile plurale → pronome dimostrativo «quelle».",
+        tipFa: "«le scarpe» مؤنث جمع است، پس ضمیر اشاره دور آن «quelle» می‌شود."
+      },
+      {
+        id: "l1_t3_5", round: "t3", type: "choice",
+        instruction: "Aggettivo dimostrativo per qualcosa vicino a chi parla:",
+        faPrompt: "برای چیزی که نزدیک گوینده است (در دستش) برای «camicie» (مؤنث جمع) چه می‌گوییم؟",
+        distance: "near",
+        sentence: "Qui ho due opzioni: che ne dici di ___ camicie a righe?",
+        tts: "Qui ho due opzioni: che ne dici di queste camicie a righe?",
+        options: ["queste", "questi", "quelle", "questa"],
+        answer: "queste",
+        tipIt: "Per oggetti vicini a chi parla usiamo «questo/a/i/e». «Camicie» è femminile plurale → «queste».",
+        tipFa: "برای چیزهای نزدیک از questo استفاده می‌کنیم؛ چون camicie مؤنث جمع است ← queste."
+      },
+      {
+        id: "l1_t3_6", round: "t3", type: "choice",
+        instruction: "Attenzione all'avverbio «troppo» davanti a un aggettivo!",
+        faPrompt: "قید «troppo» قبل از صفت (مثل elegante / cari) هرگز تغییر نمی‌کند!",
+        sentence: "Questi stivali sono ___ cari e questa giacca è ___ stretta!",
+        tts: "Questi stivali sono troppo cari e questa giacca è troppo stretta!",
+        options: ["troppo / troppo", "troppi / troppa", "troppi / troppo", "troppo / troppa"],
+        answer: "troppo / troppo",
+        tipIt: "Davanti a un aggettivo, «troppo» è un avverbio ed è INVARIABILE (sempre «troppo»!). Indica un eccesso negativo.",
+        tipFa: "قبل از صفت، troppo قید است و تغییرناپذیر (همیشه troppo می‌ماند) و بار معنایی منفی (بیش از حد) دارد."
+      },
+
+      // ==================== TAPPA 4: IMPERATIVO (TU) (5) ====================
+      {
+        id: "l1_t4_1", round: "t4", type: "type",
+        instruction: "Coniuga il verbo all'imperativo (tu) — verbo in -are:",
+        faPrompt: "فعل «provare» را به صورت امری برای «tu» تایپ کنید (دقت: افعال -are به -a ختم می‌شوند!).",
+        sentence: "(Provare) ___ questo paio di stivali, secondo me ti stanno benissimo!",
+        tts: "Prova questo paio di stivali, secondo me ti stanno benissimo!",
+        answer: "Prova",
+        tipIt: "All'imperativo (tu), i verbi regolari in -ARE terminano in -A: provare → Prova!",
+        tipFa: "در وجه امری برای ضمیر tu، افعال باقاعده گروه -are به «-a» ختم می‌شوند: provare ← Prova!"
+      },
+      {
+        id: "l1_t4_2", round: "t4", type: "type",
+        instruction: "Coniuga il verbo all'imperativo (tu) — verbo in -ere:",
+        faPrompt: "فعل «prendere» را به صورت امری برای «tu» بنویسید:",
+        sentence: "Oggi forse pioverà: (prendere) ___ l'impermeabile!",
+        tts: "Oggi forse pioverà: prendi l'impermeabile!",
+        answer: "prendi",
+        tipIt: "I verbi in -ERE e -IRE all'imperativo (tu) sono uguali al presente indicativo: prendere → prendi!",
+        tipFa: "در افعال -ere و -ire، شکل امری tu دقیقاً مثل حال ساده است: prendere ← prendi!"
+      },
+      {
+        id: "l1_t4_3", round: "t4", type: "choice",
+        instruction: "Scegli l'imperativo (tu) corretto per i verbi in -ere e -ire:",
+        faPrompt: "شکل امری درست برای «chiedere» (پرسیدن) و «aprire» (باز کردن) چیست؟",
+        sentence: "Questa camicia ti sta stretta: ___ al commesso una taglia più grande e ___ il camerino!",
+        tts: "Questa camicia ti sta stretta: chiedi al commesso una taglia più grande e apri il camerino!",
+        options: ["chiedi / apri", "chieda / apra", "chiede / apre", "chiedi / apra"],
+        answer: "chiedi / apri",
+        tipIt: "Sia «chiedere» (-ere) che «aprire» (-ire) prendono la desinenza -i alla 2ª persona dell'imperativo.",
+        tipFa: "هر دو فعل chiedere و aprire در وجه امری برای tu به «-i» ختم می‌شوند."
+      },
+      {
+        id: "l1_t4_4", round: "t4", type: "type",
+        instruction: "Coniuga il verbo «mettere» all'imperativo (tu):",
+        faPrompt: "فعل «mettere» (پوشیدن/گذاشتن) را به صورت امری برای «tu» تایپ کنید:",
+        sentence: "Se hai freddo, (mettere) ___ la sciarpa di lana!",
+        tts: "Se hai freddo, metti la sciarpa di lana!",
+        answer: "metti",
+        tipIt: "Mettere (-ere) → imperativo tu: «metti».",
+        tipFa: "فعل mettere از دسته -ere است، پس امری آن برای tu می‌شود: metti."
+      },
+      {
+        id: "l1_t4_5", round: "t4", type: "choice",
+        instruction: "Attenzione agli imperativi irregolari (tu)!",
+        faPrompt: "شکل امری بی‌قاعده و رایج افعال «andare» و «fare» برای tu چیست؟",
+        sentence: "Dai, ___ subito in quel negozio e ___ un bell'acquisto!",
+        tts: "Dai, va' subito in quel negozio e fa' un bell'acquisto!",
+        options: ["va' / fa'", "vada / faccia", "vai / fari", "va / fare"],
+        answer: "va' / fa'",
+        tipIt: "I verbi «andare, dare, dire, fare, stare» hanno forme monosillabiche apostrofate all'imperativo (tu): va', da', di', fa', sta'.",
+        tipFa: "افعال بی‌قاعده پرکاربرد در امری tu شکل کوتاه با آپاستروف دارند: va' (یا vai)، fa' (یا fai)، da'، di'، sta'."
+      },
+
+      // ==================== TAPPA 5: I COMPARATIVI (5) ====================
+      {
+        id: "l1_t5_1", round: "t5", type: "choice",
+        instruction: "Completa il comparativo di maggioranza (più ... di + articolo):",
+        faPrompt: "«شلوارها از دامن‌ها کاربردی‌ترند»؛ ترکیب حرف اضافه di + le چه می‌شود؟",
+        vs: { leftEmoji: "👖", leftTitle: "I pantaloni", leftSub: "Pratici ★★★★★", rightEmoji: "👗", rightTitle: "Le gonne", rightSub: "Pratiche ★★★☆☆" },
+        sentence: "Secondo me i pantaloni sono ___ pratici ___ gonne.",
+        tts: "Secondo me i pantaloni sono più pratici delle gonne.",
+        options: ["più / delle", "più / che", "meno / delle", "più / di"],
+        answer: "più / delle",
+        tipIt: "Quando il secondo termine di paragone è un nome con articolo (le gonne), si usa la preposizione articolata: di + le = delle.",
+        tipFa: "وقتی طرف دوم مقایسه اسم دارای حرف تعریف باشد، di با حرف تعریف ترکیب می‌شود: di + le = delle."
+      },
+      {
+        id: "l1_t5_2", round: "t5", type: "choice",
+        instruction: "Completa il comparativo di minoranza:",
+        faPrompt: "«این چکمه‌ها از آن یکی‌ها ارزان‌ترند (کم‌تر گرانند)» — قبل از ضمیر quelli چه حرف اضافه‌ای می‌آید؟",
+        vs: { leftEmoji: "👢", leftTitle: "Questi stivali", leftSub: "95 €", rightEmoji: "🥾", rightTitle: "Quelli in vetrina", rightSub: "160 €" },
+        sentence: "Questi stivali sono ___ cari ___ quelli in vetrina.",
+        tts: "Questi stivali sono meno cari di quelli in vetrina.",
+        options: ["meno / di", "più / di", "meno / che", "meno / dei"],
+        answer: "meno / di",
+        tipIt: "Il comparativo di minoranza si forma con «meno + aggettivo + di» davanti a pronomi (di quelli, di me, di te).",
+        tipFa: "برای مقایسه کمتری از «meno + صفت + di» استفاده می‌کنیم و قبل از ضمایر (مثل quelli) حرف اضافه «di» ساده می‌آید."
+      },
+      {
+        id: "l1_t5_3", round: "t5", type: "choice",
+        instruction: "Confronta due qualità dello stesso capo (più ... che!):",
+        faPrompt: "وقتی دو صفت از یک لباس واحد را مقایسه می‌کنیم (راحت‌تر تا شیک‌تر)، از di یا che استفاده می‌شود؟",
+        vs: { leftEmoji: "🧥", leftTitle: "Comoda", leftSub: "Comfort ★★★★★", rightEmoji: "✨", rightTitle: "Elegante", rightSub: "Stile ★★★☆☆" },
+        sentence: "Questa giacca sportiva è ___ comoda ___ elegante.",
+        tts: "Questa giacca sportiva è più comoda che elegante.",
+        options: ["più / che", "più / di", "meno / di", "più / della"],
+        answer: "più / che",
+        tipIt: "Quando confrontiamo DUE AGGETTIVI riferiti alla stessa cosa (comoda vs elegante), si usa «più ... che».",
+        tipFa: "وقتی دو صفت را برای یک چیز واحد با هم مقایسه می‌کنیم، به‌جای di از «che» استفاده می‌شود."
+      },
+      {
+        id: "l1_t5_4", round: "t5", type: "choice",
+        instruction: "Comparativo con preposizione articolata (di + i = dei):",
+        faPrompt: "«فروشگاه‌های کوچک از مراکز خرید بزرگ آرام‌ترند»؛ ترکیب di + i چیست؟",
+        vs: { leftEmoji: "🏪", leftTitle: "Piccoli negozi", leftSub: "Tranquilli", rightEmoji: "🏬", rightTitle: "Grandi centri", rightSub: "Caotici" },
+        sentence: "I piccoli negozi del centro sono più tranquilli ___ grandi centri commerciali.",
+        tts: "I piccoli negozi del centro sono più tranquilli dei grandi centri commerciali.",
+        options: ["dei", "degli", "che", "di"],
+        answer: "dei",
+        tipIt: "«I grandi centri» prende l'articolo «i», quindi di + i = «dei».",
+        tipFa: "چون «grandi centri» حرف تعریف i می‌گیرد، ترکیب di + i می‌شود «dei»."
+      },
+      {
+        id: "l1_t5_5", round: "t5", type: "choice",
+        instruction: "Confronto tra due persone (nome proprio):",
+        faPrompt: "قبل از اسم خاص (مثل Marco) برای مقایسه، از di ساده استفاده می‌کنیم یا del؟",
+        vs: { leftEmoji: "👔", leftTitle: "Luca", leftSub: "Stile elegante", rightEmoji: "👕", rightTitle: "Marco", rightSub: "Stile casual" },
+        sentence: "Luca si veste in modo più elegante ___ Marco.",
+        tts: "Luca si veste in modo più elegante di Marco.",
+        options: ["di", "del", "che", "da"],
+        answer: "di",
+        tipIt: "Davanti ai nomi propri di persona (Marco, Giulia...) si usa sempre la preposizione semplice «di».",
+        tipFa: "قبل از اسامی خاص افراد، همیشه از حرف اضافه ساده «di» استفاده می‌شود."
+      }
+    ];
+
+    /* =====================================================================
+       🔊 WEB AUDIO SYNTH + ITALIAN SPEECH SYNTHESIS (TTS)
+       ===================================================================== */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        ensureAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        if (type === "ok") {
+          [523.25, 659.25].forEach((f, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = "triangle";
+            o.frequency.setValueAtTime(f, now + idx * 0.08);
+            g.gain.setValueAtTime(0.11, now + idx * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.22);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(now + idx * 0.08); o.stop(now + idx * 0.08 + 0.22);
+          });
+        } else if (type === "bad") {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = "sawtooth";
+          o.frequency.setValueAtTime(210, now);
+          o.frequency.exponentialRampToValueAtTime(135, now + 0.2);
+          g.gain.setValueAtTime(0.08, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now); o.stop(now + 0.24);
+        } else if (type === "win") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = "triangle";
+            o.frequency.setValueAtTime(f, now + i * 0.11);
+            g.gain.setValueAtTime(0.12, now + i * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.36);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(now + i * 0.11); o.stop(now + i * 0.11 + 0.36);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function speakItalian(text) {
+      try {
+        if (!("speechSynthesis" in window)) {
+          showToast("Sintesi vocale non disponibile su questo browser.");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text);
+        utt.lang = "it-IT";
+        utt.rate = 0.92;
+        const voices = window.speechSynthesis.getVoices();
+        const itVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("it"));
+        if (itVoice) utt.voice = itVoice;
+        window.speechSynthesis.speak(utt);
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       💾 STORAGE & LIVE SYNC STATE
+       ===================================================================== */
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    const savedSettings = loadJSON(CONFIG.settingsKey, {});
+    let settings = Object.assign(
+      { webhookUrl: CONFIG.webhookUrl, teacherPin: CONFIG.teacherPin },
+      savedSettings
+    );
+    if (!settings.webhookUrl && CONFIG.webhookUrl) settings.webhookUrl = CONFIG.webhookUrl;
+
+    let allResults = loadJSON(CONFIG.storageKey, []);
+    if (!Array.isArray(allResults)) allResults = [];
+
+    const state = {
+      view: "start",
+      globalFaOpen: false,
+      studentName: "",
+      studentGroup: "",
+      mode: "full",
+      questions: [],
+      index: 0,
+      score: 0,
+      correctCount: 0,
+      streak: 0,
+      maxStreak: 0,
+      startedAt: 0,
+      answered: false,
+      roundStats: {},
+      mistakes: [],
+      lastRecord: null,
+      teacherLoggedIn: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.add("hidden"), 2600);
+    }
+
+    function switchView(name) {
+      state.view = name;
+      ["start", "game", "result", "teacher-login", "teacher-panel"].forEach((v) => {
+        $("view-" + v).classList.toggle("hidden", v !== name);
+      });
+      $("btn-home").classList.toggle("hidden", name === "start");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function normalizeText(s) {
+      return String(s || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    /* Per-section & Global 🇮🇷 Persian Translation Toggles */
+    function bindFaToggles() {
+      document.querySelectorAll(".fa-toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-fa-target");
+          const drawer = $(targetId);
+          if (!drawer) return;
+          const isOpen = !drawer.classList.contains("hidden");
+          drawer.classList.toggle("hidden", isOpen);
+          btn.classList.toggle("open", !isOpen);
+        });
+      });
+    }
+
+    function applyGlobalFa(open) {
+      state.globalFaOpen = open;
+      $("btn-global-fa").classList.toggle("active", open);
+      document.querySelectorAll(".fa-drawer").forEach((d) => {
+        d.classList.toggle("hidden", !open);
+      });
+      document.querySelectorAll(".fa-toggle-btn").forEach((b) => {
+        b.classList.toggle("open", open);
+      });
+    }
+
+    /* Backup Code Encoder / Decoder */
+    function encodeResultCode(record) {
+      const compact = {
+        id: record.id, l: record.lesson || "L1", n: record.name, g: record.group || "",
+        d: record.date, m: record.mode, c: record.correct, t: record.total,
+        p: record.pct, s: record.points, k: record.maxStreak, sec: record.durationSec,
+        rs: record.roundStats,
+        ms: record.mistakes.map((x) => ({ id: x.id, q: x.sentence, y: x.userAnswer, a: x.correctAnswer }))
+      };
+      const bytes = new TextEncoder().encode(JSON.stringify(compact));
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return "ESP2L1-" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeResultCode(code) {
+      const clean = String(code || "").trim();
+      if (!clean.startsWith("ESP2L1-")) return null;
+      const b64 = clean.slice(7).replace(/-/g, "+").replace(/_/g, "/");
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const obj = JSON.parse(new TextDecoder().decode(bytes));
+      if (!obj || !obj.n || typeof obj.t !== "number") return null;
+      return {
+        id: obj.id || ("imp_" + Date.now()),
+        lesson: obj.l || "L1",
+        name: String(obj.n),
+        group: String(obj.g || ""),
+        date: String(obj.d || new Date().toISOString()),
+        mode: String(obj.m || "full"),
+        correct: Number(obj.c || 0),
+        total: Number(obj.t || 0),
+        pct: Number(obj.p || 0),
+        points: Number(obj.s || 0),
+        maxStreak: Number(obj.k || 0),
+        durationSec: Number(obj.sec || 0),
+        roundStats: obj.rs || {},
+        mistakes: Array.isArray(obj.ms)
+          ? obj.ms.map((x) => ({ id: x.id || "", sentence: x.q || "", userAnswer: x.y || "", correctAnswer: x.a || "" }))
+          : []
+      };
+    }
+
+    /* =====================================================================
+       🎮 START & GAMEPLAY ENGINE
+       ===================================================================== */
+    function renderFloorSelectors() {
+      const grid = $("floors-grid");
+      grid.innerHTML = "";
+      ROUNDS.forEach((r, idx) => {
+        const count = QUESTIONS.filter((q) => q.round === r.id).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "floor-card";
+        btn.innerHTML = `
+          <div class="floor-icon">${r.icon}</div>
+          <div class="floor-meta">
+            <strong>Tappa ${idx + 1}: ${escapeHtml(r.title)}</strong>
+            <span>${escapeHtml(r.subtitle)}</span>
+            <span class="floor-pill">${count} domande</span>
+          </div>
+        `;
+        btn.addEventListener("click", () => startGame(r.id));
+        grid.appendChild(btn);
+      });
+    }
+
+    function startGame(mode) {
+      const name = $("student-name").value.trim();
+      const group = $("student-group").value.trim();
+      if (!name || name.length < 2) {
+        $("start-error").textContent = "Inserisci il tuo nome e cognome per iniziare.";
+        $("student-name").focus();
+        playTone("bad");
+        return;
+      }
+      $("start-error").textContent = "";
+      ensureAudio();
+
+      state.studentName = name;
+      state.studentGroup = group;
+      state.mode = mode;
+      state.questions = mode === "full" ? QUESTIONS.slice() : QUESTIONS.filter((q) => q.round === mode);
+      state.index = 0;
+      state.score = 0;
+      state.correctCount = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.startedAt = Date.now();
+      state.answered = false;
+      state.mistakes = [];
+      state.roundStats = {};
+
+      ROUNDS.forEach((r) => {
+        const t = state.questions.filter((q) => q.round === r.id).length;
+        if (t > 0) state.roundStats[r.id] = { correct: 0, total: t, done: 0 };
+      });
+
+      $("hud-name").textContent = state.studentName;
+      switchView("game");
+      renderQuestion();
+    }
+
+    function renderPassport(currentRoundId) {
+      const bar = $("passport-bar");
+      bar.innerHTML = "";
+      ROUNDS.forEach((r, idx) => {
+        if (!state.roundStats[r.id]) return;
+        const rs = state.roundStats[r.id];
+        const isDone = rs.done >= rs.total;
+        const isActive = r.id === currentRoundId && !isDone;
+        const el = document.createElement("span");
+        el.className = "stamp" + (isDone ? " done" : (isActive ? " active" : ""));
+        el.textContent = (isDone ? "✓ " : "") + `${r.icon} Tappa ${idx + 1}`;
+        bar.appendChild(el);
+      });
+    }
+
+    function getComboMult() {
+      if (state.streak >= 5) return 3;
+      if (state.streak >= 3) return 2;
+      return 1;
+    }
+
+    function renderQuestion() {
+      const q = state.questions[state.index];
+      const total = state.questions.length;
+      const rIdx = ROUNDS.findIndex((r) => r.id === q.round);
+      const roundObj = ROUNDS[rIdx] || ROUNDS[0];
+
+      state.answered = false;
+      $("hud-progress").textContent = `${state.index + 1} / ${total}`;
+      $("hud-score").textContent = String(state.score);
+      $("hud-streak").textContent = `${state.streak} (x${getComboMult()})`;
+      $("progress-fill").style.width = `${Math.round((state.index / total) * 100)}%`;
+
+      renderPassport(q.round);
+
+      $("q-banner-img").src = roundObj.img;
+      $("q-stage-pill").textContent = `${roundObj.icon} Tappa ${rIdx + 1}`;
+      $("q-stage-title").textContent = roundObj.title;
+      $("q-instruction").textContent = q.instruction;
+      $("q-mode-tag").textContent = q.type === "type" ? "✍️ Scrivi la risposta" : "⚡ Scelta rapida";
+
+      // Persian drawer content for this exact question
+      const faBox = $("fa-question");
+      faBox.innerHTML = `<strong>راهنمای فارسی این سوال:</strong> ${escapeHtml(q.faPrompt)}<br /><span style="font-size:12.5px; opacity:0.85;">مبحث مرحله: ${escapeHtml(roundObj.faDesc)}</span>`;
+      faBox.classList.toggle("hidden", !state.globalFaOpen);
+      const qFaBtn = document.querySelector('[data-fa-target="fa-question"]');
+      if (qFaBtn) qFaBtn.classList.toggle("open", state.globalFaOpen);
+
+      // Visual Aid Widget
+      const aid = $("q-visual-aid");
+      aid.innerHTML = "";
+      if (q.swatches) {
+        const bar = document.createElement("div");
+        bar.className = "color-swatch-bar";
+        q.swatches.forEach((sw) => {
+          bar.innerHTML += `<span class="swatch-chip"><span class="swatch-dot" style="background:${sw.hex};"></span>${escapeHtml(sw.name)}</span>`;
+        });
+        aid.appendChild(bar);
+      } else if (q.distance) {
+        const wrap = document.createElement("div");
+        wrap.style.textAlign = "center";
+        wrap.innerHTML = q.distance === "near"
+          ? `<span class="distance-badge near">📍 Qui vicino (questo / questa / questi / queste)</span>`
+          : `<span class="distance-badge far">🔭 Là in vetrina (quel / quello / quella / quei / quegli / quelle)</span>`;
+        aid.appendChild(wrap);
+      } else if (q.vs) {
+        aid.innerHTML = `
+          <div class="vs-board">
+            <div class="vs-card">
+              <span class="vs-emoji">${q.vs.leftEmoji}</span>
+              <strong>${escapeHtml(q.vs.leftTitle)}</strong>
+              <span>${escapeHtml(q.vs.leftSub)}</span>
+            </div>
+            <span class="vs-pill">VS</span>
+            <div class="vs-card">
+              <span class="vs-emoji">${q.vs.rightEmoji}</span>
+              <strong>${escapeHtml(q.vs.rightTitle)}</strong>
+              <span>${escapeHtml(q.vs.rightSub)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      // Sentence with highlighted blanks
+      $("q-sentence").innerHTML = escapeHtml(q.sentence).replace(/___/g, '<span class="blank">___</span>');
+      $("btn-tts").onclick = () => speakItalian(state.answered ? q.tts : q.sentence.replace(/___/g, "..."));
+
+      $("q-feedback").classList.add("hidden");
+      $("btn-next").classList.add("hidden");
+      $("q-hint-note").textContent = "Dopo la risposta vedrai la spiegazione in italiano e in persiano.";
+
+      const area = $("q-interactive");
+      area.innerHTML = "";
+
+      if (q.type === "choice") {
+        const grid = document.createElement("div");
+        grid.className = "options-grid";
+        shuffle(q.options).forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => handleAnswer(opt, btn));
+          grid.appendChild(btn);
+        });
+        area.appendChild(grid);
+      } else {
+        const row = document.createElement("div");
+        row.className = "type-row";
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.id = "type-answer";
+        inp.className = "input type-input";
+        inp.placeholder = "Scrivi il verbo in italiano...";
+        inp.autocomplete = "off";
+        inp.spellcheck = false;
+
+        const sub = document.createElement("button");
+        sub.type = "button";
+        sub.id = "btn-submit-type";
+        sub.className = "btn btn-primary";
+        sub.textContent = "Verifica ✓";
+
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !state.answered) handleAnswer(inp.value);
+        });
+        sub.addEventListener("click", () => {
+          if (!state.answered) handleAnswer(inp.value);
+        });
+        row.appendChild(inp);
+        row.appendChild(sub);
+        area.appendChild(row);
+
+        const acc = document.createElement("div");
+        acc.className = "accent-bar";
+        ["à", "è", "é", "ì", "ò", "ù", "'"].forEach((ch) => {
+          const cb = document.createElement("button");
+          cb.type = "button";
+          cb.className = "accent-chip";
+          cb.textContent = ch;
+          cb.addEventListener("click", () => {
+            if (state.answered) return;
+            inp.value += ch;
+            inp.focus();
+          });
+          acc.appendChild(cb);
+        });
+        area.appendChild(acc);
+        setTimeout(() => inp.focus(), 60);
+      }
+    }
+
+    function handleAnswer(userRaw, clickedBtn) {
+      if (state.answered) return;
+      const q = state.questions[state.index];
+      const userClean = normalizeText(userRaw);
+      if (q.type === "type" && !userClean) {
+        showToast("Scrivi prima la tua risposta!");
+        return;
+      }
+
+      state.answered = true;
+      const isCorrect = userClean === normalizeText(q.answer);
+      if (state.roundStats[q.round]) state.roundStats[q.round].done++;
+
+      if (q.type === "choice") {
+        $("q-interactive").querySelectorAll(".opt-btn").forEach((b) => {
+          b.disabled = true;
+          if (normalizeText(b.textContent) === normalizeText(q.answer)) b.classList.add("correct");
+        });
+        if (!isCorrect && clickedBtn) clickedBtn.classList.add("wrong");
+      } else {
+        const inp = $("type-answer");
+        const sb = $("btn-submit-type");
+        if (inp) inp.disabled = true;
+        if (sb) sb.disabled = true;
+      }
+
+      // Fill blanks in sentence
+      const parts = q.answer.split(" / ");
+      const blanks = $("q-sentence").querySelectorAll(".blank");
+      blanks.forEach((bl, i) => { bl.textContent = parts[i] || q.answer; });
+
+      const fb = $("q-feedback");
+      if (isCorrect) {
+        state.correctCount++;
+        state.streak++;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+        const mult = getComboMult();
+        const gained = 10 * mult;
+        state.score += gained;
+        if (state.roundStats[q.round]) state.roundStats[q.round].correct++;
+
+        fb.className = "feedback-box ok";
+        fb.innerHTML = `
+          <div class="fb-head">
+            <span>✅ Esatto! Bravissimo/a!</span>
+            <span>+${gained} XP ${mult > 1 ? "(Combo x" + mult + " 🔥)" : ""}</span>
+          </div>
+          <div class="fb-it">🇮🇹 ${escapeHtml(q.tipIt)}</div>
+          <div class="fb-fa fa">🇮🇷 ${escapeHtml(q.tipFa)}</div>
+        `;
+        playTone("ok");
+      } else {
+        state.streak = 0;
+        state.mistakes.push({
+          id: q.id,
+          sentence: q.sentence,
+          userAnswer: String(userRaw || "-").trim(),
+          correctAnswer: q.answer,
+          tipIt: q.tipIt,
+          tipFa: q.tipFa
+        });
+
+        fb.className = "feedback-box bad";
+        fb.innerHTML = `
+          <div class="fb-head">
+            <span>❌ Risposta corretta: ${escapeHtml(q.answer)}</span>
+            <span>+0 XP</span>
+          </div>
+          <div class="fb-it">🇮🇹 ${escapeHtml(q.tipIt)}</div>
+          <div class="fb-fa fa">🇮🇷 ${escapeHtml(q.tipFa)}</div>
+        `;
+        playTone("bad");
+      }
+
+      fb.classList.remove("hidden");
+      $("hud-score").textContent = String(state.score);
+      $("hud-streak").textContent = `${state.streak} (x${getComboMult()})`;
+      renderPassport(q.round);
+
+      const nextBtn = $("btn-next");
+      nextBtn.textContent = state.index === state.questions.length - 1 ? "Vedi il risultato 🎉" : "Prossima domanda →";
+      nextBtn.classList.remove("hidden");
+      $("q-hint-note").textContent = "Clicca 🔊 sopra per ascoltare la frase completa!";
+    }
+
+    function nextStep() {
+      if (state.index < state.questions.length - 1) {
+        state.index++;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      const total = state.questions.length;
+      const pct = total > 0 ? Math.round((state.correctCount / total) * 100) : 0;
+      const durationSec = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+
+      const cleanStats = {};
+      Object.keys(state.roundStats).forEach((k) => {
+        cleanStats[k] = { correct: state.roundStats[k].correct, total: state.roundStats[k].total };
+      });
+
+      const record = {
+        id: "l1_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        lesson: CONFIG.lessonCode,
+        name: state.studentName,
+        group: state.studentGroup ? `${state.studentGroup} [L1]` : "[L1]",
+        date: new Date().toISOString(),
+        mode: state.mode,
+        correct: state.correctCount,
+        total,
+        pct,
+        points: state.score,
+        maxStreak: state.maxStreak,
+        durationSec,
+        roundStats: cleanStats,
+        mistakes: state.mistakes
+      };
+
+      state.lastRecord = record;
+      allResults.unshift(record);
+      saveJSON(CONFIG.storageKey, allResults);
+
+      $("res-pct").textContent = pct + "%";
+      $("res-fraction").textContent = `${record.correct} / ${record.total}`;
+      $("res-ring").style.setProperty("--pct", pct + "%");
+      $("res-points").textContent = String(record.points);
+      $("res-correct").textContent = String(record.correct);
+      $("res-streak").textContent = String(record.maxStreak);
+      $("res-time").textContent = durationSec + "s";
+
+      let rank = "🌱 Principiante in Boutique";
+      let sub = "Ottimo inizio! Ripassa gli errori qui sotto e riprova.";
+      if (pct >= 90) {
+        rank = "👑 Maestro dello Stile Italiano!";
+        sub = "Fantastico! Padroneggi perfettamente tutta la grammatica della Lezione 1.";
+        launchConfetti();
+        playTone("win");
+      } else if (pct >= 75) {
+        rank = "🌟 Ottimo Lavoro!";
+        sub = "Bravissimo/a! Hai superato quasi tutte le tappe della boutique.";
+        launchConfetti();
+        playTone("win");
+      } else if (pct >= 50) {
+        rank = "💪 Buon Progresso!";
+        sub = "Ci sei quasi! Dai un'occhiata alle spiegazioni bilingui qui sotto.";
+        playTone("ok");
+      } else {
+        playTone("ok");
+      }
+      $("res-rank-pill").textContent = rank;
+      $("res-title").textContent = `Complimenti, ${record.name}!`;
+      $("res-subtitle").textContent = sub;
+
+      renderBarChart($("res-round-bars"), ROUNDS.filter((r) => cleanStats[r.id]).map((r) => {
+        const s = cleanStats[r.id];
+        return { label: `${r.icon} ${r.title}`, pct: s.total ? Math.round((s.correct / s.total) * 100) : 0 };
+      }));
+
+      const code = encodeResultCode(record);
+      $("res-code-box").value = code;
+
+      // Bilingual Mistakes List
+      const mCard = $("res-mistakes-card");
+      const mList = $("res-mistakes-list");
+      mList.innerHTML = "";
+      if (record.mistakes.length === 0) {
+        mCard.classList.add("hidden");
+      } else {
+        mCard.classList.remove("hidden");
+        record.mistakes.forEach((m) => {
+          const div = document.createElement("div");
+          div.className = "mistake-item";
+          div.innerHTML = `
+            <div style="font-weight: 800; margin-bottom: 4px;">${escapeHtml(m.sentence)}</div>
+            <div style="margin-bottom: 6px;">
+              La tua risposta: <strong style="color: var(--danger);">${escapeHtml(m.userAnswer)}</strong>
+              &nbsp;|&nbsp;
+              Corretta: <strong style="color: var(--olive);">${escapeHtml(m.correctAnswer)}</strong>
+            </div>
+            ${m.tipIt ? `<div style="font-size: 13px; margin-bottom: 4px;">🇮🇹 ${escapeHtml(m.tipIt)}</div>` : ""}
+            ${m.tipFa ? `<div class="fa" style="font-size: 13px; color: #3d2c26;">🇮🇷 ${escapeHtml(m.tipFa)}</div>` : ""}
+          `;
+          mList.appendChild(div);
+        });
+      }
+
+      sendToLiveDatabase(record, code);
+      switchView("result");
+    }
+
+    async function sendToLiveDatabase(record, code) {
+      const pill = $("webhook-status");
+      const msg = $("res-submit-msg");
+      const retryBtn = $("btn-retry-sync");
+      const url = (settings.webhookUrl || "").trim();
+      retryBtn.classList.add("hidden");
+
+      if (!url || !url.startsWith("https://")) {
+        pill.className = "status-pill warn";
+        pill.textContent = "Salvato localmente";
+        msg.textContent = "Database live non configurato.";
+        $("backup-code-details").open = true;
+        return;
+      }
+
+      pill.className = "status-pill info";
+      pill.textContent = "Invio live...";
+      msg.textContent = "Invio automatico del risultato al pannello del docente...";
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "add", record: { ...record, code } })
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        pill.className = "status-pill ok";
+        pill.textContent = "🟢 Registrato live";
+        msg.textContent = "Perfetto! Il tuo risultato è stato registrato automaticamente nel pannello del docente.";
+        $("backup-code-details").open = false;
+      } catch (e) {
+        pill.className = "status-pill warn";
+        pill.textContent = "⚠️ Connessione assente";
+        msg.textContent = "Non è stato possibile inviare i dati online. Premi «Riprova invio» oppure copia il codice di riserva.";
+        retryBtn.classList.remove("hidden");
+        $("backup-code-details").open = true;
+      }
+    }
+
+    function renderBarChart(container, items) {
+      container.innerHTML = "";
+      if (!items.length) {
+        container.innerHTML = '<div class="muted">Nessun dato disponibile.</div>';
+        return;
+      }
+      items.forEach((it) => {
+        const row = document.createElement("div");
+        row.className = "bar-row";
+        row.innerHTML = `
+          <div>${escapeHtml(it.label)}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${it.pct}%"></div></div>
+          <div style="font-weight:800; text-align:right;">${it.pct}%</div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    /* =====================================================================
+       🎊 CONFETTI
+       ===================================================================== */
+    function launchConfetti() {
+      const canvas = $("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#b8422b", "#2b644a", "#c98a2c", "#1f3a52", "#e76f51", "#f4a261"];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 8,
+        vx: (Math.random() - 0.5) * 4.5,
+        vy: 3 + Math.random() * 4,
+        r: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.2,
+        c: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      let frames = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach((p) => {
+          p.x += p.vx; p.y += p.vy; p.r += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.r);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 150) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(draw);
+    }
+
+    /* =====================================================================
+       👩‍🏫 TEACHER PANEL & LIVE FETCH
+       ===================================================================== */
+    let autoRefreshTimer = null;
+
+    async function fetchLiveResults(silent) {
+      const statusEl = $("t-live-status");
+      const url = (settings.webhookUrl || "").trim();
+      if (!url || !url.startsWith("https://")) {
+        statusEl.className = "status-pill warn";
+        statusEl.textContent = "Modalità locale";
+        return;
+      }
+      if (!silent) {
+        statusEl.className = "status-pill info";
+        statusEl.textContent = "Aggiornamento...";
+      }
+      try {
+        const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now());
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const remoteList = Array.isArray(data) ? data : (Array.isArray(data.results) ? data.results : []);
+        const byId = new Map();
+        remoteList.forEach((r) => { if (r && r.id) byId.set(r.id, r); });
+        allResults.forEach((r) => { if (r && r.id && !byId.has(r.id)) byId.set(r.id, r); });
+        allResults = Array.from(byId.values()).sort((a, b) => new Date(b.date) - new Date(a.date));
+        saveJSON(CONFIG.storageKey, allResults);
+        renderTeacherPanel();
+        statusEl.className = "status-pill ok";
+        statusEl.textContent = `🟢 Live (${remoteList.length} totali)`;
+        if (!silent) showToast("Risultati live aggiornati!");
+      } catch (e) {
+        statusEl.className = "status-pill warn";
+        statusEl.textContent = "⚠️ Offline";
+        if (!silent) showToast("Impossibile contattare il database live.");
+      }
+    }
+
+    function isLesson1Record(r) {
+      return r.lesson === "L1" || String(r.id || "").startsWith("l1_") || String(r.group || "").includes("[L1]");
+    }
+
+    function renderTeacherPanel() {
+      const lessonFilter = $("t-lesson-filter").value;
+      const baseList = lessonFilter === "L1" ? allResults.filter(isLesson1Record) : allResults.slice();
+
+      const count = baseList.length;
+      $("t-count").textContent = String(count);
+
+      if (count === 0) {
+        $("t-avg").textContent = "0%";
+        $("t-best").textContent = "0%";
+        $("t-weakest").textContent = "-";
+      } else {
+        const avg = Math.round(baseList.reduce((s, r) => s + Number(r.pct || 0), 0) / count);
+        const best = Math.max(...baseList.map((r) => Number(r.pct || 0)));
+        $("t-avg").textContent = avg + "%";
+        $("t-best").textContent = best + "%";
+      }
+
+      const rStats = ROUNDS.map((r) => {
+        let c = 0, t = 0;
+        baseList.forEach((rec) => {
+          const rs = rec.roundStats && rec.roundStats[r.id];
+          if (rs) { c += Number(rs.correct || 0); t += Number(rs.total || 0); }
+        });
+        return { label: `${r.icon} ${r.title}`, pct: t ? Math.round((c / t) * 100) : 0, hasData: t > 0 };
+      });
+      renderBarChart($("t-round-bars"), rStats);
+
+      const withData = rStats.filter((x) => x.hasData);
+      if (withData.length) {
+        const weakest = withData.slice().sort((a, b) => a.pct - b.pct)[0];
+        $("t-weakest").textContent = `${weakest.label.replace(/^[^\s]+\s/, "")} (${weakest.pct}%)`;
+      } else {
+        $("t-weakest").textContent = "-";
+      }
+
+      const q = normalizeText($("t-search").value);
+      const filtered = baseList.filter((r) =>
+        !q || normalizeText(r.name).includes(q) || normalizeText(r.group).includes(q)
+      );
+
+      const tbody = $("t-table-body");
+      tbody.innerHTML = "";
+      $("t-empty-msg").classList.toggle("hidden", filtered.length > 0);
+
+      filtered.forEach((r) => {
+        const tr = document.createElement("tr");
+        const rObj = ROUNDS.find((x) => x.id === r.mode);
+        const modeLbl = r.mode === "full" ? "Completo" : (rObj ? rObj.title : r.mode);
+        let dateStr = r.date;
+        try {
+          dateStr = new Date(r.date).toLocaleDateString("it-IT", {
+            day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"
+          });
+        } catch (e) {}
+        const pctColor = r.pct >= 75 ? "var(--olive)" : (r.pct >= 50 ? "var(--gold)" : "var(--danger)");
+
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(r.name)}</strong></td>
+          <td>${escapeHtml(r.group || "-")}</td>
+          <td style="white-space:nowrap; font-size:12px; color:var(--ink-muted);">${escapeHtml(dateStr)}</td>
+          <td>${escapeHtml(modeLbl)}</td>
+          <td style="font-weight:700;">${r.correct}/${r.total}</td>
+          <td style="font-weight:900; color:${pctColor};">${r.pct}%</td>
+          <td>${r.durationSec}s</td>
+          <td>
+            <div class="btn-group">
+              <button class="btn btn-secondary btn-sm btn-det" type="button">Dettagli</button>
+              <button class="btn btn-danger btn-sm btn-del" type="button">✕</button>
+            </div>
+          </td>
+        `;
+        tr.querySelector(".btn-det").addEventListener("click", () => openRecordModal(r));
+        tr.querySelector(".btn-del").addEventListener("click", async () => {
+          allResults = allResults.filter((x) => x.id !== r.id);
+          saveJSON(CONFIG.storageKey, allResults);
+          renderTeacherPanel();
+          const url = (settings.webhookUrl || "").trim();
+          if (url && url.startsWith("https://")) {
+            try {
+              await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "delete", id: r.id })
+              });
+            } catch (e) {}
+          }
+          showToast("Risultato eliminato.");
+        });
+        tbody.appendChild(tr);
+      });
+
+      $("setting-webhook").value = settings.webhookUrl || "";
+      $("setting-pin").value = settings.teacherPin || CONFIG.teacherPin;
+    }
+
+    function openModal(title, html, buttons = []) {
+      $("modal-title").textContent = title;
+      $("modal-body").innerHTML = html;
+      const foot = $("modal-footer");
+      foot.innerHTML = "";
+      buttons.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn " + (b.className || "btn-secondary");
+        btn.textContent = b.label;
+        btn.addEventListener("click", () => { if (b.onClick) b.onClick(); });
+        foot.appendChild(btn);
+      });
+      $("modal").classList.remove("hidden");
+    }
+
+    function closeModal() { $("modal").classList.add("hidden"); }
+
+    function openRecordModal(r) {
+      const roundsHtml = ROUNDS.filter((rd) => r.roundStats && r.roundStats[rd.id]).map((rd) => {
+        const s = r.roundStats[rd.id];
+        return `<li>${rd.icon} ${escapeHtml(rd.title)}: <strong>${s.correct}/${s.total}</strong></li>`;
+      }).join("");
+
+      const mistakesHtml = (r.mistakes && r.mistakes.length)
+        ? r.mistakes.map((m) => `
+            <div class="mistake-item">
+              <div style="font-weight:700;">${escapeHtml(m.sentence || m.italian || "")}</div>
+              <div style="font-size:12.5px;">Studente: <strong style="color:var(--danger);">${escapeHtml(m.userAnswer)}</strong> | Corretta: <strong style="color:var(--olive);">${escapeHtml(m.correctAnswer)}</strong></div>
+            </div>
+          `).join("")
+        : '<div class="muted">Nessun errore! 🎉</div>';
+
+      openModal(
+        `Scheda: ${r.name}`,
+        `
+          <div style="font-size:13.5px; margin-bottom:12px;">
+            <div>Corso: <strong>${escapeHtml(r.group || "-")}</strong></div>
+            <div>Punteggio: <strong>${r.correct}/${r.total} (${r.pct}%)</strong> • XP: <strong>${r.points}</strong> • Tempo: <strong>${r.durationSec}s</strong></div>
+          </div>
+          <strong style="font-size:13.5px;">Per argomento:</strong>
+          <ul style="margin:6px 0 12px; padding-left:18px; font-size:13.5px;">${roundsHtml || "<li>-</li>"}</ul>
+          <strong style="font-size:13.5px; display:block; margin-bottom:6px;">Errori:</strong>
+          ${mistakesHtml}
+        `,
+        [{ label: "Chiudi", className: "btn-primary", onClick: closeModal }]
+      );
+    }
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      } else fallbackCopy(text, okMsg);
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(okMsg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function exportCSV() {
+      const lessonFilter = $("t-lesson-filter").value;
+      const list = lessonFilter === "L1" ? allResults.filter(isLesson1Record) : allResults;
+      if (!list.length) { showToast("Nessun risultato da esportare."); return; }
+      const header = ["Name", "Group", "Lesson", "Date", "Mode", "Correct", "Total", "Percent", "XP", "DurationSec"];
+      const rows = list.map((r) => [
+        r.name, r.group || "", r.lesson || "L1", r.date, r.mode, r.correct, r.total, r.pct, r.points, r.durationSec
+      ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","));
+      const blob = new Blob(["\uFEFF" + [header.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "espresso2-lezione1-risultati.csv";
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("File CSV scaricato!");
+    }
+
+    /* =====================================================================
+       🔗 EVENT LISTENERS
+       ===================================================================== */
+    $("btn-global-fa").addEventListener("click", () => {
+      applyGlobalFa(!state.globalFaOpen);
+      showToast(state.globalFaOpen ? "ترجمه فارسی در همه بخش‌ها فعال شد 🇮🇷" : "Traduzione persiana nascosta");
+    });
+
+    $("btn-sound").addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      $("btn-sound").textContent = soundEnabled ? "🔊" : "🔇";
+    });
+
+    $("btn-home").addEventListener("click", () => switchView("start"));
+    $("btn-start-full").addEventListener("click", () => startGame("full"));
+    $("btn-next").addEventListener("click", nextStep);
+    $("btn-play-again").addEventListener("click", () => switchView("start"));
+    $("btn-copy-code").addEventListener("click", () => copyText($("res-code-box").value, "Codice copiato!"));
+    $("btn-retry-sync").addEventListener("click", () => {
+      if (state.lastRecord) sendToLiveDatabase(state.lastRecord, $("res-code-box").value);
+    });
+
+    $("btn-teacher").addEventListener("click", () => {
+      if (state.teacherLoggedIn) {
+        renderTeacherPanel();
+        switchView("teacher-panel");
+        fetchLiveResults(true);
+      } else {
+        $("login-error").textContent = "";
+        $("teacher-pin-input").value = "";
+        switchView("teacher-login");
+      }
+    });
+
+    $("btn-login-submit").addEventListener("click", () => {
+      const pin = $("teacher-pin-input").value.trim();
+      const expected = settings.teacherPin || CONFIG.teacherPin;
+      if (pin === expected) {
+        state.teacherLoggedIn = true;
+        renderTeacherPanel();
+        switchView("teacher-panel");
+        fetchLiveResults(true);
+        playTone("ok");
+      } else {
+        $("login-error").textContent = "PIN errato!";
+        playTone("bad");
+      }
+    });
+
+    $("teacher-pin-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("btn-login-submit").click();
+    });
+
+    $("btn-logout").addEventListener("click", () => {
+      state.teacherLoggedIn = false;
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+        $("btn-toggle-auto").textContent = "⏱ Auto: OFF";
+      }
+      switchView("start");
+    });
+
+    $("btn-refresh-live").addEventListener("click", () => fetchLiveResults(false));
+    $("btn-toggle-auto").addEventListener("click", () => {
+      if (autoRefreshTimer) {
+        clearInterval(autoRefreshTimer);
+        autoRefreshTimer = null;
+        $("btn-toggle-auto").textContent = "⏱ Auto: OFF";
+        showToast("Aggiornamento automatico disattivato.");
+      } else {
+        fetchLiveResults(true);
+        autoRefreshTimer = setInterval(() => fetchLiveResults(true), 15000);
+        $("btn-toggle-auto").textContent = "🟢 Auto: ON (15s)";
+        showToast("Aggiornamento automatico ogni 15s attivo.");
+      }
+    });
+
+    $("btn-export-csv").addEventListener("click", exportCSV);
+    $("t-search").addEventListener("input", renderTeacherPanel);
+    $("t-lesson-filter").addEventListener("change", renderTeacherPanel);
+
+    $("btn-clear-local").addEventListener("click", () => {
+      openModal(
+        "Pulisci cache locale",
+        "<p style='margin:0; font-size:14px;'>Vuoi rimuovere i risultati salvati nella cache di questo browser? (I dati sul Google Sheet rimangono al sicuro.)</p>",
+        [
+          { label: "Annulla", className: "btn-secondary", onClick: closeModal },
+          {
+            label: "Conferma", className: "btn-danger",
+            onClick: () => {
+              allResults = [];
+              saveJSON(CONFIG.storageKey, allResults);
+              closeModal();
+              renderTeacherPanel();
+              showToast("Cache locale pulita.");
+            }
+          }
+        ]
+      );
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((tb) => {
+      tb.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((x) => x.classList.remove("active"));
+        tb.classList.add("active");
+        const target = tb.dataset.tab;
+        ["results", "import", "settings"].forEach((k) => $("tab-" + k).classList.toggle("hidden", k !== target));
+      });
+    });
+
+    $("btn-import-codes").addEventListener("click", () => {
+      const tokens = $("import-code-input").value.match(/ESP2L1-[A-Za-z0-9\-_]+/g) || [];
+      if (!tokens.length) {
+        $("import-msg").style.color = "var(--danger)";
+        $("import-msg").textContent = "Nessun codice valido (ESP2L1-...) trovato.";
+        return;
+      }
+      let added = 0;
+      const ids = new Set(allResults.map((x) => x.id));
+      tokens.forEach((tok) => {
+        try {
+          const rec = decodeResultCode(tok);
+          if (rec && !ids.has(rec.id)) { allResults.unshift(rec); ids.add(rec.id); added++; }
+        } catch (e) {}
+      });
+      saveJSON(CONFIG.storageKey, allResults);
+      renderTeacherPanel();
+      $("import-msg").style.color = added ? "var(--olive)" : "var(--gold)";
+      $("import-msg").textContent = added ? `✓ Aggiunti ${added} risultati.` : "Codici già presenti o non validi.";
+      if (added) $("import-code-input").value = "";
+    });
+
+    $("btn-save-settings").addEventListener("click", () => {
+      const wh = $("setting-webhook").value.trim();
+      const pin = $("setting-pin").value.trim();
+      if (wh && !wh.startsWith("https://")) {
+        showToast("L'URL deve iniziare con https://");
+        return;
+      }
+      settings.webhookUrl = wh;
+      if (pin) settings.teacherPin = pin;
+      saveJSON(CONFIG.settingsKey, settings);
+      showToast("Impostazioni salvate!");
+      fetchLiveResults(false);
+    });
+
+    $("modal-close").addEventListener("click", closeModal);
+    $("modal").addEventListener("click", (e) => { if (e.target === $("modal")) closeModal(); });
+
+    // Init images once from IMAGES
+    document.querySelectorAll("img[data-img-key]").forEach((el) => {
+      const k = el.getAttribute("data-img-key");
+      if (IMAGES[k]) el.src = IMAGES[k];
+    });
+    bindFaToggles();
+    renderFloorSelectors();
+  </script>
+</body>
+</html>
